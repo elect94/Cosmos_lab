@@ -1,5 +1,5 @@
 /* =========================================
-   COSMOS LAB · 태양계 3D (solar3d.html)
+   예랑 우주과학 탐구실 · 태양계 3D (solar3d.html)
    Three.js 0.147 (vendor 폴더, 일반 script) — 더블클릭으로 열림
    행성 데이터·문제 팝업·효과음은 main.js의
    planets / openQuiz / playPlanetSfx / ballStyle 을 그대로 쓴다.

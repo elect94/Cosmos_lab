@@ -1,5 +1,5 @@
 /* =========================================
-   COSMOS LAB · 우주과학 탐구소 스타일
+   예랑 우주과학 탐구실 스타일
    디자인 기준: 스타일.md
    ========================================= */
 
@@ -45,9 +45,21 @@ header {
   border-bottom: 1px solid var(--line);
 }
 .logo {
-  font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 20px;
-  letter-spacing: 3px; color: #fff; text-decoration: none;
+  font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 19px;
+  letter-spacing: -0.3px; color: #fff; text-decoration: none; white-space: nowrap;
   display: flex; align-items: center; gap: 10px;
+}
+@media (max-width: 860px) {
+  .logo { font-size: 15px; gap: 8px; }
+  .logo-orb { width: 18px; height: 18px; }
+}
+/* 작은 휴대폰: 이름이 길어져서 헤더 버튼이 두 줄로 꺾이지 않게 */
+@media (max-width: 480px) {
+  header { padding: 0 12px; }
+  .logo { font-size: 14px; gap: 6px; }
+  .logo-orb { width: 14px; height: 14px; }
+  .sound-btn, .menu-btn { white-space: nowrap; font-size: 12px; padding: 5px 9px; }
+  .sound-btn { margin-right: 6px; }
 }
 .logo-orb {
   width: 22px; height: 22px; border-radius: 50%;
@@ -724,6 +736,7 @@ main.space3d { position: fixed; inset: 0; z-index: 1; padding: 0; max-width: non
   .s3-info {
     left: 0; right: 0; bottom: 0; width: auto; z-index: 7;
     border-radius: 18px 18px 0 0; border-bottom: none; padding: 18px 18px 22px;
+    background: rgba(8, 8, 14, 0.97);   /* 아래 조절 바가 비쳐 보이지 않게 */
   }
   .s3-facts { grid-template-columns: 1fr 1fr; column-gap: 16px; }
 }
