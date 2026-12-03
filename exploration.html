@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우주 탐사 · 예랑 우주과학 탐구실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-topic">
+<canvas id="stars"></canvas>
+<div class="nebula"></div>
+
+<header>
+  <a href="index.html" class="logo"><span class="logo-orb"></span>예랑 우주과학 탐구실</a>
+  <nav>
+    <a href="index.html#topics" class="active">탐구 주제</a>
+    <a href="solar.html">태양계</a>
+    <a href="solar3d.html">태양계 3D</a>
+    <a href="index.html#facts">우주 상식</a>
+    <a href="exam.html">문제 풀기</a>
+  </nav>
+</header>
+
+<div class="layout no-aside">
+  <main>
+    <section class="page-hero">
+      <div class="breadcrumb"><a href="index.html">홈</a> / <a href="index.html#topics">탐구 주제</a> / 우주 탐사</div>
+      <div class="eyebrow">EXPLORATION</div>
+      <h1>인류의 <span class="grad">우주 탐사</span></h1>
+      <p>사람은 로켓을 타고 지구를 벗어나 달에 발자국을 남겼고, 탐사선을 태양계 끝까지 보냈습니다. 로켓의 원리부터 우리나라의 우주 탐사까지 살펴봅니다.</p>
+      <div class="stats">
+        <div class="stat"><b>1957년</b><span>첫 인공위성 스푸트니크 1호</span></div>
+        <div class="stat"><b>1969년</b><span>사람이 처음 달에 착륙</span></div>
+        <div class="stat"><b>2022년</b><span>누리호 발사 성공 · 다누리 발사</span></div>
+      </div>
+    </section>
+
+    <div class="split-grid">
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">ROCKET</div>
+          <h2>로켓의 원리</h2>
+          <p>로켓은 <b>작용·반작용 법칙</b>으로 날아갑니다.</p>
+        </div>
+        <figure class="tp-fig" role="img" aria-label="로켓이 가스를 아래로 밀어내면 가스가 로켓을 위로 밀어 올린다">
+          <svg viewBox="0 0 420 220" aria-hidden="true">
+            <g transform="translate(150 10)">
+              <path d="M30 0 C48 22 52 50 52 90 L8 90 C8 50 12 22 30 0 Z" fill="#d7dde8"/>
+              <circle cx="30" cy="44" r="9" fill="#2f6fd6" stroke="#fff" stroke-width="2"/>
+              <path d="M8 70 L-8 100 L8 96 Z M52 70 L68 100 L52 96 Z" fill="#ff7a59"/>
+              <rect x="12" y="90" width="36" height="14" fill="#8a93a8"/>
+              <path d="M16 104 Q30 170 44 104 Z" fill="#ffb347"/>
+              <path d="M22 104 Q30 140 38 104 Z" fill="#fff3c4"/>
+            </g>
+            <g stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M180 196 v-18" stroke="#ffb347" marker-end="url(#ad)"/>
+              <path d="M240 60 v-40" stroke="#7aa2ff" marker-end="url(#au)"/>
+            </g>
+            <defs>
+              <marker id="ad" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ffb347"/></marker>
+              <marker id="au" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7aa2ff"/></marker>
+            </defs>
+            <text x="250" y="40">반작용: 가스가</text><text x="250" y="58">로켓을 위로 밀어요</text>
+            <text x="20" y="190">작용: 로켓이 가스를</text><text x="20" y="208">아래로 세게 밀어내요</text>
+          </svg>
+        </figure>
+        <ul class="tp-points">
+          <li><b>풍선 놀이</b>입구를 막지 않고 풍선을 놓으면 바람이 빠지는 반대쪽으로 날아가요. 로켓도 같아요.</li>
+          <li><b>산화제</b>우주에는 공기(산소)가 없어서, 연료를 태울 산화제를 함께 싣고 가요.</li>
+          <li><b>다단 로켓</b>다 쓴 연료통(단)을 떼어 버려 무게를 줄이면서 더 빠르게 올라가요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">SATELLITES</div>
+          <h2>인공위성이 하는 일</h2>
+          <p>지금도 수많은 인공위성이 지구 둘레를 돌며 우리 생활을 돕고 있어요.</p>
+        </div>
+        <ul class="tp-points">
+          <li><b>위치 알려 주기</b>GPS 위성 신호로 휴대폰 지도가 내 위치를 알아요.</li>
+          <li><b>날씨 살피기</b>기상 위성(예: 천리안)이 구름과 태풍을 계속 지켜봐요.</li>
+          <li><b>통신 · 방송</b>먼 나라의 방송과 통신을 이어 줘요.</li>
+          <li><b>지구 관측</b>지구 관측 위성(예: 아리랑)이 땅과 바다의 모습을 찍어요.</li>
+        </ul>
+      </section>
+      <section class="cell span-2 tp-wide">
+        <div class="cell-head">
+          <div class="eyebrow">TIMELINE</div>
+          <h2>우주 탐사의 발자취</h2>
+          <p>인류가 우주로 나아간 중요한 순간들이에요.</p>
+        </div>
+        <ol class="tp-time">
+          <li><em>1957</em><b>스푸트니크 1호</b><span>옛 소련이 쏘아 올린 첫 인공위성</span></li>
+          <li><em>1961</em><b>유리 가가린</b><span>사람이 처음으로 우주를 비행했어요.</span></li>
+          <li><em>1969</em><b>아폴로 11호</b><span>닐 암스트롱이 사람으로는 처음 달에 발을 디뎠어요.</span></li>
+          <li><em>1977</em><b>보이저 1·2호</b><span>목성·토성 등을 지나 지금은 태양계 바깥 성간 우주를 날고 있어요.</span></li>
+          <li><em>1990</em><b>허블 우주 망원경</b><span>지구 대기 밖에서 선명한 우주 사진을 보내기 시작했어요.</span></li>
+          <li><em>1998</em><b>국제 우주 정거장</b><span>여러 나라가 함께 우주 정거장을 짓기 시작했어요.</span></li>
+          <li><em>2013</em><b>나로호</b><span>우리나라 땅에서 처음으로 위성을 궤도에 올린 로켓이에요.</span></li>
+          <li><em>2021</em><b>제임스 웹 우주 망원경</b><span>적외선으로 아주 먼 우주를 보는 망원경이 발사되었어요.</span></li>
+          <li><em>2022</em><b>누리호 · 다누리</b><span>우리 기술로 만든 누리호가 발사에 성공했고, 달 궤도 탐사선 다누리가 달에 도착했어요.</span></li>
+        </ol>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">TELESCOPES</div>
+          <h2>우주 망원경</h2>
+          <p>지구의 대기는 별빛을 흔들고 일부 빛을 막아요. 그래서 망원경을 우주로 보냈어요.</p>
+        </div>
+        <table class="tp-table">
+          <thead><tr><th></th><th>허블 우주 망원경</th><th>제임스 웹 우주 망원경</th></tr></thead>
+          <tbody>
+            <tr><th>발사</th><td>1990년</td><td>2021년</td></tr>
+            <tr><th>주로 보는 빛</th><td>가시광선 (눈에 보이는 빛)</td><td>적외선</td></tr>
+            <tr><th>거울 지름</th><td>약 2.4 m</td><td>약 6.5 m</td></tr>
+            <tr><th>있는 곳</th><td>지구 둘레를 도는 궤도</td><td>지구에서 약 150만 km 떨어진 곳</td></tr>
+          </tbody>
+        </table>
+        <ul class="tp-points">
+          <li><b>적외선으로 보면</b>먼지 구름 속에서 태어나는 별과, 아주 먼 곳에서 온 오래된 빛을 볼 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">LIFE IN SPACE</div>
+          <h2>우주에서의 생활</h2>
+          <p>국제 우주 정거장(ISS)은 약 400km 높이에서 약 90분마다 지구를 한 바퀴 돌아요.</p>
+        </div>
+        <ul class="tp-points">
+          <li><b>둥둥 떠다녀요</b>정거장과 사람이 함께 지구 쪽으로 계속 떨어지며 돌기 때문에 몸이 떠 있는 것처럼 느껴져요.</li>
+          <li><b>운동은 필수</b>중력이 거의 느껴지지 않으면 뼈와 근육이 약해져서 매일 운동을 해요.</li>
+          <li><b>우주복</b>공기가 없고 온도 차이가 큰 우주에서 산소·압력·온도를 지켜 주는 작은 우주선이에요.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="eyebrow">MORE</div>
+        <h2>더 알아보기</h2>
+        <p>우주 탐사에 관한 재미있는 이야기들입니다.</p>
+      </div>
+      <div class="topic-grid">
+        <div class="topic">
+          <div class="icon icon-planet"></div>
+          <h3>화성 탐사 로버</h3>
+          <p>바퀴 달린 탐사 로봇들이 화성 땅을 돌아다니며 옛날에 물이 흘렀던 흔적을 조사해요.</p>
+          <span class="tag">MARS ROVER</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-asteroid"></div>
+          <h3>우주 쓰레기</h3>
+          <p>고장 난 위성과 로켓 조각이 총알보다 빠르게 돌고 있어서, 위성과 우주 정거장에 위험해요.</p>
+          <span class="tag">SPACE DEBRIS</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-explore"></div>
+          <h3>재사용 로켓</h3>
+          <p>발사한 로켓을 다시 착륙시켜 또 쓰면 우주에 가는 비용을 줄일 수 있어요.</p>
+          <span class="tag">REUSABLE</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-kuiper"></div>
+          <h3>정지 궤도</h3>
+          <p>약 3만 6천 km 높이에서는 위성이 지구 자전과 같은 속도로 돌아, 늘 같은 하늘에 떠 있는 것처럼 보여요.</p>
+          <span class="tag">GEO ORBIT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-exam">
+      <div>
+        <div class="eyebrow">CHECK</div>
+        <h2>우주 탐사 실력 확인하기</h2>
+        <p>시험지에서 <b>우주 탐사</b> 분야 문제만 골라 풀어 볼 수 있어요. 채점하면 해설과 오답풀이도 보여 줘요.</p>
+      </div>
+      <a class="btn btn-primary" href="exam.html?cat=%EC%9A%B0%EC%A3%BC%20%ED%83%90%EC%82%AC">이 분야 시험 보기 →</a>
+    </section>
+
+    <div class="page-nav">
+      <a href="cosmology.html" class="btn btn-ghost">← 빅뱅과 우주 팽창</a>
+      <a href="index.html#topics" class="btn btn-ghost">탐구 주제 →</a>
+    </div>
+
+    <footer>
+      <span>© 2026 예랑 우주과학 탐구실</span>
+      <span>Keep looking up ✦</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -118,6 +118,33 @@ def check_exam(body, quiz_body):
     return problems, cnt
 
 
+def font_missing(texts):
+    """PDF 글꼴(나눔스퀘어)에 없는 글자를 찾는다. 없는 글자는 PDF에서 빈칸으로 나온다."""
+    import base64, re, struct
+    src = ROOT / 'vendor' / 'fonts' / 'nanumsquare-r.js'
+    if not src.exists():
+        return []
+    m = re.search(r"'([A-Za-z0-9+/=]+)'", src.read_text(encoding='utf-8'))
+    if not m:
+        return []
+    f = base64.b64decode(m.group(1))
+    u16 = lambda o: struct.unpack('>H', f[o:o + 2])[0]
+    u32 = lambda o: struct.unpack('>I', f[o:o + 4])[0]
+    cmap = next(u32(12 + i * 16 + 8) for i in range(u16(4)) if f[12 + i * 16:16 + i * 16] == b'cmap')
+    have = set()
+    for i in range(u16(cmap + 2)):
+        sub = cmap + u32(cmap + 4 + i * 8 + 4)
+        if u16(sub) == 4:
+            seg = u16(sub + 6) // 2
+            for s in range(seg):
+                have.update(range(u16(sub + 14 + seg * 2 + 2 + s * 2), u16(sub + 14 + s * 2) + 1))
+        elif u16(sub) == 12:
+            for g in range(u32(sub + 12)):
+                o = sub + 16 + g * 12
+                have.update(range(u32(o), u32(o + 4) + 1))
+    return sorted({ch for t in texts for ch in t if ord(ch) >= 32 and ord(ch) not in have})
+
+
 def convert_exam(quiz_body):
     """시험지: 분야, 문제, 보기1~5, 정답(1~5), 해설, 오답풀이1~5"""
     src = DATA / 'exam.csv'
@@ -135,6 +162,9 @@ def convert_exam(quiz_body):
             print('  - ' + p)
         return False
     print('[검사 통과] 100문제 · 정답 번호 20개씩 · 빈 칸 없음 · 중복 없음')
+    missing = font_missing(c for r in body for c in r)
+    if missing:
+        print(f'[확인 필요] PDF 글꼴에 없는 글자가 있어요: {" ".join(missing)} — PDF 시험지에서는 빈칸으로 보일 수 있어요. 다른 글자로 바꿔 주세요.')
     return True
 
 

@@ -25,8 +25,11 @@
   const CATS = [...new Set(items.map(it => it.cat))];
   const MODES = {
     full:  { name: '전체 시험', en: 'FULL TEST' },
-    short: { name: '짧은 시험', en: 'SHORT TEST' }
+    short: { name: '짧은 시험', en: 'SHORT TEST' },
+    cat:   { name: '분야 시험', en: 'TOPIC TEST' }
   };
+  const ALL = items.map((it, i) => i);
+  const modeName = s => s.mode === 'cat' ? `${s.cat} 분야 시험` : MODES[s.mode].name;
 
   // ---------- 저장 (나눠 풀기·새로고침 대비) ----------
   let st = null;   // { mode, ids, answers, timer, startedAt, limitMs, submitted, usedMs, timeUp }
@@ -34,17 +37,17 @@
   try { st = JSON.parse(localStorage.getItem(STORE)); } catch (e) { st = null; }
   if (st && (!Array.isArray(st.ids) || st.ids.some(i => !items[i]))) st = null;   // 문제 파일이 바뀌었으면 새로
 
-  // ---------- 짧은 시험: 25문제 뽑기 ----------
-  // 분야는 전체 비율대로, 정답 번호 ①~⑤는 5개씩, 같은 번호 4번 연속 없이
-  function pickShort() {
-    const byCat = CATS.map(c => items.map((it, i) => i).filter(i => items[i].cat === c));
-    const exact = byCat.map(l => l.length * SHORT_N / items.length);
+  // ---------- 무작위 뽑기 (짧은 시험 25문제, 내려받기 "무작위 N개"가 함께 씀) ----------
+  // 분야는 고른 문제들의 비율대로, 정답 번호 ①~⑤는 같은 개수로, 같은 번호 4번 연속 없이
+  function pickBalanced(n, pool) {
+    const byCat = CATS.map(c => pool.filter(i => items[i].cat === c)).filter(l => l.length);
+    const exact = byCat.map(l => l.length * n / pool.length);
     const quota = exact.map(Math.floor);
     exact.map((x, k) => ({ k, r: x - quota[k] + Math.random() * 1e-6 }))
       .sort((p, q) => q.r - p.r)
-      .slice(0, SHORT_N - quota.reduce((s, x) => s + x, 0))
+      .slice(0, n - quota.reduce((s, x) => s + x, 0))
       .forEach(({ k }) => quota[k]++);
-    const per = SHORT_N / 5;
+    const per = n / 5;
     let best = null, bestErr = Infinity;
     for (let t = 0; t < 60000; t++) {
       const ids = byCat.flatMap((l, k) => shuffle(l.slice()).slice(0, quota[k])).sort((x, y) => x - y);
@@ -53,7 +56,7 @@
       let err = cnt.reduce((s, c) => s + Math.abs(c - per), 0);
       if (longestRun(ids) > MAX_RUN) err += 1;
       if (err < bestErr) { best = ids; bestErr = err; }
-      if (err === 0) break;
+      if (err < 1e-9) break;
     }
     return best;
   }
@@ -76,29 +79,46 @@
     return `<div class="exam-cat"><b>${c}</b><span>${n}문항</span></div>`;
   }).join('');
 
-  document.querySelectorAll('.exam-mode').forEach(btn => btn.addEventListener('click', () => {
-    const mode = btn.dataset.mode;
-    const ids = mode === 'short' ? pickShort() : items.map((it, i) => i);
+  $('catPicks').innerHTML = CATS.map(c => {
+    const n = items.filter(it => it.cat === c).length;
+    return `<button type="button" class="cat-pick" data-cat="${c}">${c}<small>${n}문항</small></button>`;
+  }).join('');
+
+  function startExam(mode, cat) {
+    if (st && !st.submitted && Object.keys(st.answers).length
+        && !confirm(`풀던 시험(${modeName(st)})의 답이 지워져요. 새 시험을 시작할까요?`)) return;
+    const ids = mode === 'short' ? pickBalanced(SHORT_N, ALL)
+      : mode === 'cat' ? ALL.filter(i => items[i].cat === cat) : ALL.slice();
     st = {
-      mode, ids, answers: {}, timer: $('useTimer').checked, startedAt: Date.now(),
+      mode, cat, ids, answers: {}, timer: $('useTimer').checked, startedAt: Date.now(),
       limitMs: ids.length * MIN_PER_Q * 60000, submitted: false, usedMs: 0, timeUp: false
     };
     save();
+    if (location.search) history.replaceState(null, '', location.pathname);   // ?cat= 은 한 번만
     showPaper();
     scrollTo({ top: 0 });
-  }));
+  }
+  document.querySelectorAll('button.exam-mode').forEach(btn => btn.addEventListener('click', () => startExam(btn.dataset.mode)));
+  $('catPicks').addEventListener('click', e => {
+    const b = e.target.closest('.cat-pick');
+    if (b) startExam('cat', b.dataset.cat);
+  });
+  $('resumeBtn').addEventListener('click', () => { showPaper(); scrollTo({ top: 0 }); });
 
   function showStart() {
     stopTimer();
     $('examPaper').hidden = true;
     $('examStart').hidden = false;
+    const resume = st && !st.submitted;
+    $('examResume').hidden = !resume;
+    if (resume) $('resumeName').textContent = `${modeName(st)} · ${Object.keys(st.answers).length} / ${st.ids.length} 답함`;
   }
 
   // ---------- 화면 2: 시험지 ----------
   function showPaper() {
     $('examStart').hidden = true;
     $('examPaper').hidden = false;
-    $('examModeName').textContent = `${MODES[st.mode].name} · ${st.ids.length}문항`;
+    $('examModeName').textContent = `${modeName(st)} · ${st.ids.length}문항`;
     $('examModeEn').textContent = MODES[st.mode].en;
     renderList();
     renderOmr();
@@ -298,59 +318,126 @@
     $('omrTimer').hidden = true;
   }
 
-  // ---------- 인쇄: 시험지 / 정답지 ----------
-  let printing = false;
-  function buildPrint(kind, ids) {
-    const mode = ids.length === items.length ? '전체 시험' : '짧은 시험';
-    const head = `<div class="pr-head">
-      <div><b>예랑 우주과학 탐구실 · 우주과학 ${kind === 'key' ? '정답지' : '시험지'}</b>
-      <span>${mode} ${ids.length}문항 · 5지선다 · 중학교 과학 수준${kind === 'paper' ? ` · 시험 시간 ${ids.length * MIN_PER_Q}분` : ''}</span></div>
-      ${kind === 'paper' ? '<div class="pr-name">이름 ____________ &nbsp; 날짜 ________ &nbsp; 점수 ______</div>' : ''}
-    </div>`;
-    let body;
-    if (kind === 'paper') {
-      let lastCat = null;
-      body = '<ol class="pr-list">' + ids.map((id, n) => {
-        const it = items[id];
-        const sec = it.cat !== lastCat ? `<li class="pr-sec">[${it.cat}]</li>` : '';
-        lastCat = it.cat;
-        return sec + `<li class="pr-q"><p><b>${n + 1}.</b> ${it.q}</p>
-          <ol class="pr-opts">${it.o.map((o, k) => `<li>${MARK[k]} ${o}</li>`).join('')}</ol></li>`;
-      }).join('') + '</ol>';
-    } else {
-      body = '<table class="pr-key"><tbody>' + chunk(ids.map((id, n) => `<td><span>${n + 1}</span><b>${MARK[items[id].a]}</b></td>`), 10)
-        .map(row => `<tr>${row.join('')}</tr>`).join('') + '</tbody></table>'
-        + '<h3 class="pr-sub">해설</h3><ol class="pr-expl">' + ids.map((id, n) => {
-          const it = items[id];
-          return `<li><b>${n + 1}. ${MARK[it.a]} ${it.o[it.a]}</b> — ${it.e}</li>`;
-        }).join('') + '</ol>';
-    }
-    $('printArea').innerHTML = head + body;
-  }
-  const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
+  // ---------- 시험지·정답지 받기 (MD · PDF · 워드 · 한글) ----------
+  // 시험지와 정답지는 늘 같은 문제 묶음. 무작위로 뽑은 묶음은 기억해 두었다가 다시 쓴다.
+  const DL_STORE = 'yerang-exam-dl-v1';
+  let dl = { kind: 'paper', range: 'all', cats: CATS.slice(), count: 'all', fmt: 'pdf', ids: null, key: '' };
+  try { Object.assign(dl, JSON.parse(localStorage.getItem(DL_STORE)) || {}); } catch (e) { /* 처음 */ }
+  dl.cats = dl.cats.filter(c => CATS.includes(c));
+  const saveDl = () => localStorage.setItem(DL_STORE, JSON.stringify(dl));
+  const dlg = $('dlDialog');
+  const radio = name => dlg.querySelector(`input[name="${name}"]:checked`)?.value;
+  const setRadio = (name, v) => { const r = dlg.querySelector(`input[name="${name}"][value="${v}"]`); if (r) r.checked = true; };
 
-  document.querySelectorAll('[data-print]').forEach(btn => btn.addEventListener('click', () => {
-    const ids = btn.hasAttribute('data-print-full') || !st ? items.map((it, i) => i) : st.ids;
-    buildPrint(btn.dataset.print, ids);
-    printing = true;
-    document.body.classList.add('printing');
-    print();
-  }));
-  // 브라우저 메뉴(Ctrl+P)로 인쇄해도 시험지가 나오게
-  addEventListener('beforeprint', () => {
-    if (printing) return;
-    buildPrint('paper', st ? st.ids : items.map((it, i) => i));
-    document.body.classList.add('printing');
+  $('dlCats').innerHTML = CATS.map(c => {
+    const n = items.filter(it => it.cat === c).length;
+    return `<label><input type="checkbox" value="${c}"><span>${c} <small>${n}</small></span></label>`;
+  }).join('');
+
+  const dlPool = () => ALL.filter(i => dl.cats.includes(items[i].cat));
+  // 지금 고른 범위의 문제 번호 목록 (force: 무작위 새로 뽑기)
+  function dlIds(force) {
+    if (dl.range === 'current' && st) return st.ids;
+    if (dl.range !== 'custom') return ALL;
+    const pool = dlPool();
+    if (dl.count === 'all' || pool.length <= dl.count) return pool;
+    const key = dl.cats.join(',') + '|' + dl.count;
+    const valid = Array.isArray(dl.ids) && dl.ids.length === dl.count && dl.ids.every(i => items[i] && dl.cats.includes(items[i].cat));
+    if (force || dl.key !== key || !valid) { dl.ids = pickBalanced(dl.count, pool); dl.key = key; saveDl(); }
+    return dl.ids;
+  }
+
+  function dlRender(force) {
+    dl.kind = radio('dlKind') || dl.kind;
+    dl.range = radio('dlRange') || dl.range;
+    dl.fmt = radio('dlFmt') || dl.fmt;
+    dl.cats = [...$('dlCats').querySelectorAll('input:checked')].map(x => x.value);
+    const pool = dlPool();
+    // 문항 수 고르기: 고른 분야 전부, 또는 5의 배수만큼 무작위
+    const sel = $('dlCount');
+    const prev = dl.count;
+    sel.innerHTML = `<option value="all">고른 분야 전부 (${pool.length}문항)</option>`
+      + Array.from({ length: Math.floor((pool.length - 1) / 5) }, (_, i) => (i + 1) * 5)
+        .map(n => `<option value="${n}">무작위 ${n}문항</option>`).join('');
+    dl.count = prev !== 'all' && prev < pool.length && prev % 5 === 0 ? prev : 'all';
+    sel.value = String(dl.count);
+    $('dlCustom').hidden = dl.range !== 'custom';
+    $('dlTitle').textContent = { paper: '시험지 받기', key: '정답지 받기', both: '시험지 + 정답지 받기' }[dl.kind];
+
+    if (dl.range === 'custom' && !pool.length) {
+      $('dlSum').innerHTML = '<span class="dl-warn">분야를 하나 이상 골라 주세요.</span>';
+      $('dlGo').disabled = true;
+      saveDl();
+      return;
+    }
+    const ids = dlIds(force);
+    const cnt = [0, 0, 0, 0, 0];
+    ids.forEach(i => cnt[items[i].a]++);
+    const random = dl.range === 'custom' && dl.count !== 'all';
+    $('dlSum').innerHTML = `<div><b>시험지 번호 ${ExamExport.codeOf(ids)}</b> · ${ids.length}문항
+        <span class="dl-dist">정답 번호 ${cnt.map((c, k) => MARK[k] + c).join(' ')}</span></div>
+      <small>시험지와 정답지에 같은 번호가 찍혀요. 번호가 같으면 문제도 똑같아요.</small>
+      ${random ? '<button class="btn btn-ghost" type="button" id="dlRedraw">🎲 새로 뽑기</button>' : ''}`;
+    $('dlGo').disabled = false;
+    saveDl();
+  }
+
+  function openDl(kind) {
+    dl.kind = kind;
+    const inExam = !$('examPaper').hidden && st;
+    $('dlCurrentWrap').hidden = !st;
+    if (st) $('dlCurrentN').textContent = `${st.ids.length}문항`;
+    if (inExam) dl.range = 'current';
+    else if (dl.range === 'current') dl.range = 'all';
+    setRadio('dlKind', dl.kind); setRadio('dlRange', dl.range); setRadio('dlFmt', dl.fmt);
+    $('dlCats').querySelectorAll('input').forEach(x => { x.checked = dl.cats.includes(x.value); });
+    $('dlMsg').textContent = '';
+    dlRender(false);
+    dlg.showModal();
+  }
+  document.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => openDl(b.dataset.dl)));
+  dlg.addEventListener('change', e => {
+    if (e.target.id === 'dlCount') dl.count = e.target.value === 'all' ? 'all' : Number(e.target.value);
+    $('dlMsg').textContent = '';
+    dlRender(false);
   });
-  addEventListener('afterprint', () => { printing = false; document.body.classList.remove('printing'); });
+  dlg.addEventListener('click', e => {
+    if (e.target.id === 'dlRedraw') dlRender(true);
+    if (e.target === dlg) dlg.close();          // 창 바깥(어두운 곳)을 누르면 닫힘
+  });
+
+  $('dlGo').addEventListener('click', async () => {
+    const go = $('dlGo'), msg = $('dlMsg');
+    go.disabled = true;
+    msg.className = 'dl-msg';
+    msg.textContent = dl.fmt === 'pdf' ? 'PDF를 만드는 중이에요… (처음에는 글꼴을 읽느라 몇 초 걸려요)' : '파일을 만드는 중이에요…';
+    try {
+      const name = await ExamExport.download(dl.fmt, items, dlIds(false), dl.kind, { minPerQ: MIN_PER_Q });
+      msg.className = 'dl-msg ok';
+      msg.textContent = `✅ "${name}" 파일을 내려받았어요.`;
+    } catch (err) {
+      msg.className = 'dl-msg bad';
+      msg.textContent = '파일을 만들지 못했어요. vendor 폴더와 js 폴더가 함께 있는지 확인해 주세요.';
+      console.error(err);
+    }
+    go.disabled = false;
+  });
 
   // ---------- 시작 ----------
-  if (st) {
+  // 주제 페이지의 "이 분야 시험 보기" → exam.html?cat=블랙홀
+  const wantCat = new URLSearchParams(location.search).get('cat');
+  if (wantCat && CATS.includes(wantCat)) {
+    showStart();
+    const b = $('catPicks').querySelector(`[data-cat="${wantCat}"]`);
+    b.classList.add('wanted');
+    $('catMode').classList.add('wanted');
+    requestAnimationFrame(() => { $('catMode').scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); });
+  } else if (st) {
     showPaper();
     // 창을 닫아 둔 사이 시간이 끝났으면 바로 제출
     if (st.timer && !st.submitted && Date.now() - st.startedAt >= st.limitMs) submit(true);
   } else {
     showStart();
   }
-  window.__exam = { pickShort, items, get state() { return st; } };   // 점검용
+  window.__exam = { pickBalanced, items, get state() { return st; }, get dl() { return dl; } };   // 점검용
 })();

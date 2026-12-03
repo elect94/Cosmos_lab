@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>빅뱅과 우주 팽창 · 예랑 우주과학 탐구실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-topic">
+<canvas id="stars"></canvas>
+<div class="nebula"></div>
+
+<header>
+  <a href="index.html" class="logo"><span class="logo-orb"></span>예랑 우주과학 탐구실</a>
+  <nav>
+    <a href="index.html#topics" class="active">탐구 주제</a>
+    <a href="solar.html">태양계</a>
+    <a href="solar3d.html">태양계 3D</a>
+    <a href="index.html#facts">우주 상식</a>
+    <a href="exam.html">문제 풀기</a>
+  </nav>
+</header>
+
+<div class="layout no-aside">
+  <main>
+    <section class="page-hero">
+      <div class="breadcrumb"><a href="index.html">홈</a> / <a href="index.html#topics">탐구 주제</a> / 빅뱅과 우주 팽창</div>
+      <div class="eyebrow">COSMOLOGY</div>
+      <h1>빅뱅과 <span class="grad">우주 팽창</span></h1>
+      <p>우주는 약 138억 년 전, 아주 뜨겁고 빽빽한 한 점에서 시작해 지금도 계속 <b>팽창</b>하고 있습니다. 과학자들이 그렇게 생각하는 이유와 우주의 역사를 살펴봅니다.</p>
+      <div class="stats">
+        <div class="stat"><b>약 138억 년</b><span>우주의 나이</span></div>
+        <div class="stat"><b>약 −270℃</b><span>우주 배경 복사의 온도</span></div>
+        <div class="stat"><b>1929년</b><span>허블이 우주 팽창의 증거 발표</span></div>
+      </div>
+    </section>
+
+    <div class="split-grid">
+      <section class="cell span-2 tp-wide">
+        <div class="cell-head">
+          <div class="eyebrow">TIMELINE</div>
+          <h2>우주의 역사</h2>
+          <p>빅뱅 이후 우주가 걸어온 길을 시간 순서대로 정리했어요.</p>
+        </div>
+        <ol class="tp-time">
+          <li><em>0</em><b>빅뱅</b><span>아주 뜨겁고 빽빽한 상태에서 우주가 팽창하기 시작했어요.</span></li>
+          <li><em>약 3분</em><b>가벼운 원자핵</b><span>양성자와 중성자가 합쳐져 수소·헬륨의 원자핵이 만들어졌어요.</span></li>
+          <li><em>약 38만 년</em><b>우주가 투명해짐</b><span>원자가 만들어지며 빛이 자유롭게 퍼졌어요. 이 빛이 지금의 우주 배경 복사예요.</span></li>
+          <li><em>수억 년</em><b>첫 별과 은하</b><span>가스가 중력으로 뭉쳐 첫 별과 은하가 태어났어요.</span></li>
+          <li><em>약 92억 년</em><b>태양계 탄생</b><span>지금으로부터 약 46억 년 전, 태양과 지구가 생겨났어요.</span></li>
+          <li><em>약 138억 년</em><b>지금</b><span>우주는 계속 팽창하고 있고, 팽창 속도는 점점 빨라지고 있어요.</span></li>
+        </ol>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">HUBBLE'S LAW</div>
+          <h2>허블 법칙</h2>
+          <p><b>멀리 있는 은하일수록 더 빠르게 멀어진다</b>는 사실을 허블이 밝혀냈어요.</p>
+        </div>
+        <figure class="tp-fig" role="img" aria-label="풍선 비유: 풍선이 부풀면 표면의 점들 사이가 모두 멀어진다">
+          <svg viewBox="0 0 420 200" aria-hidden="true">
+            <ellipse cx="100" cy="92" rx="56" ry="62" fill="#7a5cff" opacity=".35" stroke="#b9a6ff"/>
+            <path d="M100 154 l-6 12 h12 z" fill="#b9a6ff"/>
+            <g fill="#fff"><circle cx="86" cy="76" r="4"/><circle cx="112" cy="70" r="4"/><circle cx="100" cy="104" r="4"/></g>
+            <text x="52" y="192">처음</text>
+            <path d="M176 92 h50" stroke="#9aa6c8" stroke-width="2" marker-end="url(#arr)"/>
+            <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa6c8"/></marker></defs>
+            <text x="172" y="80">부풀면</text>
+            <ellipse cx="320" cy="92" rx="88" ry="86" fill="#7a5cff" opacity=".35" stroke="#b9a6ff"/>
+            <path d="M320 178 l-7 14 h14 z" fill="#b9a6ff"/>
+            <g fill="#fff"><circle cx="294" cy="64" r="4"/><circle cx="342" cy="52" r="4"/><circle cx="320" cy="118" r="4"/></g>
+            <g stroke="#ffd27a" stroke-dasharray="4 4"><line x1="294" y1="64" x2="342" y2="52"/><line x1="294" y1="64" x2="320" y2="118"/></g>
+            <text x="244" y="198">점들이 서로 멀어져요</text>
+          </svg>
+        </figure>
+        <ul class="tp-points">
+          <li><b>풍선 비유</b>풍선에 점을 찍고 불면 모든 점이 서로 멀어져요. 멀리 있던 점일수록 더 많이 멀어져요.</li>
+          <li><b>중심은 없어요</b>어느 점에서 보아도 다른 점들이 멀어지는 것처럼 보여요. 우주에도 팽창의 중심이 따로 없어요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">EVIDENCE</div>
+          <h2>빅뱅의 증거</h2>
+          <p>빅뱅 우주론을 뒷받침하는 대표적인 증거 세 가지예요.</p>
+        </div>
+        <ul class="tp-points">
+          <li><b>① 우주 팽창</b>먼 은하의 빛은 붉은 쪽으로 치우쳐 보여요(적색 편이). 은하들이 멀어지고 있다는 뜻이에요.</li>
+          <li><b>② 우주 배경 복사</b>1965년 펜지어스와 윌슨이 하늘 모든 방향에서 오는 약한 전파를 우연히 발견했어요. 빅뱅의 뜨거운 빛이 식어 남은 흔적이에요.</li>
+          <li><b>③ 수소와 헬륨의 비율</b>우주의 보통 물질은 질량으로 수소가 약 3/4, 헬륨이 약 1/4이에요. 빅뱅 이론이 예측한 값과 잘 맞아요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">DARK UNIVERSE</div>
+          <h2>우주를 이루는 것</h2>
+          <p>우주의 대부분은 아직 정체를 모르는 <b>암흑 에너지</b>와 <b>암흑 물질</b>이에요.</p>
+        </div>
+        <div class="tp-stack" role="img" aria-label="우주를 이루는 것: 암흑 에너지 약 68퍼센트, 암흑 물질 약 27퍼센트, 보통 물질 약 5퍼센트">
+          <span style="--w:68%" class="s-de">암흑 에너지 약 68%</span>
+          <span style="--w:27%" class="s-dm">암흑 물질 약 27%</span>
+          <span style="--w:5%" class="s-om" title="보통 물질 약 5%"></span>
+        </div>
+        <p class="tp-cap"><i class="dot s-om"></i> 보통 물질 약 5% — 별, 행성, 사람처럼 우리가 아는 모든 것은 우주의 겨우 5% 정도예요.</p>
+        <ul class="tp-points">
+          <li><b>암흑 물질</b>빛을 내지도 반사하지도 않지만, 중력으로 은하를 붙잡고 있어서 있다는 것을 알아요.</li>
+          <li><b>암흑 에너지</b>우주의 팽창을 점점 빠르게 만드는 정체불명의 에너지예요. 1998년에 가속 팽창이 발견되었어요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">LOOK BACK</div>
+          <h2>멀리 보면 과거가 보여요</h2>
+          <p>빛도 이동하는 데 시간이 걸리기 때문이에요.</p>
+        </div>
+        <ul class="tp-points">
+          <li><b>달</b>약 1.3초 전의 모습이에요.</li>
+          <li><b>태양</b>약 8분 전의 모습이에요.</li>
+          <li><b>안드로메다은하</b>약 250만 년 전에 출발한 빛이에요.</li>
+          <li><b>아주 먼 은하</b>제임스 웹 우주 망원경은 130억 년도 더 전에 출발한 빛으로 아기 우주의 은하를 보고 있어요.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="eyebrow">MORE</div>
+        <h2>더 알아보기</h2>
+        <p>우주론과 함께 알아 두면 좋은 이야기들입니다.</p>
+      </div>
+      <div class="topic-grid">
+        <div class="topic">
+          <div class="icon icon-bigbang"></div>
+          <h3>적색 편이</h3>
+          <p>멀어지는 구급차의 사이렌 소리가 낮아지듯, 멀어지는 천체의 빛은 파장이 길어져 붉은 쪽으로 치우쳐요.</p>
+          <span class="tag">REDSHIFT</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-galaxy"></div>
+          <h3>관측 가능한 우주</h3>
+          <p>빛이 우리에게 도착할 수 있는 범위까지만 볼 수 있어요. 그 너머의 우주는 아직 볼 수 없어요.</p>
+          <span class="tag">OBSERVABLE</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-star"></div>
+          <h3>우리는 별의 먼지</h3>
+          <p>빅뱅 때는 수소와 헬륨이 대부분이었어요. 우리 몸의 탄소·산소·철은 별 속과 초신성 폭발에서 만들어졌어요.</p>
+          <span class="tag">STARDUST</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-explore"></div>
+          <h3>우주의 미래</h3>
+          <p>지금의 관측으로는 우주가 앞으로도 계속 팽창할 것으로 예상돼요.</p>
+          <span class="tag">FUTURE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-exam">
+      <div>
+        <div class="eyebrow">CHECK</div>
+        <h2>빅뱅과 우주 팽창 실력 확인하기</h2>
+        <p>시험지에서 <b>빅뱅과 우주 팽창</b> 분야 문제만 골라 풀어 볼 수 있어요. 채점하면 해설과 오답풀이도 보여 줘요.</p>
+      </div>
+      <a class="btn btn-primary" href="exam.html?cat=%EC%9A%B0%EC%A3%BC%EB%A1%A0">이 분야 시험 보기 →</a>
+    </section>
+
+    <div class="page-nav">
+      <a href="blackhole.html" class="btn btn-ghost">← 블랙홀</a>
+      <a href="exploration.html" class="btn btn-ghost">우주 탐사 →</a>
+    </div>
+
+    <footer>
+      <span>© 2026 예랑 우주과학 탐구실</span>
+      <span>Keep looking up ✦</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

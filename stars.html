@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>태양과 항성 · 예랑 우주과학 탐구실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-topic">
+<canvas id="stars"></canvas>
+<div class="nebula"></div>
+
+<header>
+  <a href="index.html" class="logo"><span class="logo-orb"></span>예랑 우주과학 탐구실</a>
+  <nav>
+    <a href="index.html#topics" class="active">탐구 주제</a>
+    <a href="solar.html">태양계</a>
+    <a href="solar3d.html">태양계 3D</a>
+    <a href="index.html#facts">우주 상식</a>
+    <a href="exam.html">문제 풀기</a>
+  </nav>
+</header>
+
+<div class="layout no-aside">
+  <main>
+    <section class="page-hero">
+      <div class="breadcrumb"><a href="index.html">홈</a> / <a href="index.html#topics">탐구 주제</a> / 태양과 항성</div>
+      <div class="eyebrow">STARS</div>
+      <h1>태양과 <span class="grad">항성</span></h1>
+      <p>밤하늘에서 반짝이는 별의 대부분은 태양처럼 스스로 빛을 내는 <b>항성</b>입니다. 별은 어떻게 빛나고, 어떤 일생을 보내는지 알아봅니다.</p>
+      <div class="stats">
+        <div class="stat"><b>약 46억 년</b><span>태양의 나이</span></div>
+        <div class="stat"><b>약 109배</b><span>지구와 비교한 태양의 지름</span></div>
+        <div class="stat"><b>약 5,500℃</b><span>태양 표면(광구) 온도</span></div>
+      </div>
+    </section>
+
+    <div class="split-grid">
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">THE SUN</div>
+          <h2>태양의 구조</h2>
+          <p>가운데에서 만든 에너지가 바깥으로 전해져 빛이 됩니다. (크기는 실제 비율 아님)</p>
+        </div>
+        <figure class="tp-fig" role="img" aria-label="태양의 구조: 가운데부터 핵, 복사층, 대류층, 광구">
+          <svg viewBox="0 0 420 260" aria-hidden="true">
+            <defs>
+              <radialGradient id="sunCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#ffd34d"/></radialGradient>
+            </defs>
+            <circle cx="130" cy="130" r="118" fill="#ff8a1f" opacity=".18"/>
+            <circle cx="130" cy="130" r="104" fill="#ff9a2e"/>
+            <circle cx="130" cy="130" r="80" fill="#ffb347"/>
+            <circle cx="130" cy="130" r="52" fill="#ffd06a"/>
+            <circle cx="130" cy="130" r="28" fill="url(#sunCore)"/>
+            <circle cx="96" cy="70" r="5" fill="#7a3300"/><circle cx="106" cy="66" r="3" fill="#7a3300"/>
+            <path d="M226 92 q22 -40 6 -64" stroke="#ff7a1a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <g stroke="#9aa6c8" stroke-width="1"><line x1="150" y1="130" x2="300" y2="62"/><line x1="185" y1="140" x2="300" y2="112"/><line x1="215" y1="160" x2="300" y2="162"/><line x1="232" y1="190" x2="300" y2="212"/></g>
+            <text x="306" y="66">핵</text>
+            <text x="306" y="116">복사층</text>
+            <text x="306" y="166">대류층</text>
+            <text x="306" y="216">광구</text>
+            <text x="236" y="30">홍염</text>
+            <text x="40" y="52">흑점</text>
+          </svg>
+        </figure>
+        <ul class="tp-points">
+          <li><b>핵</b>수소가 헬륨으로 바뀌는 핵융합이 일어나는 곳. 약 1,500만 ℃로 태양에서 가장 뜨거워요.</li>
+          <li><b>복사층 · 대류층</b>에너지가 빛으로 천천히 퍼지다가, 바깥쪽에서는 뜨거운 기체가 오르내리며 옮겨져요.</li>
+          <li><b>광구</b>우리 눈에 보이는 태양의 표면. 쌀알 무늬와 흑점이 보여요.</li>
+          <li><b>코로나 · 홍염</b>광구 바깥의 대기. 개기 일식 때 코로나가 하얗게 보여요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">FUSION</div>
+          <h2>태양은 어떻게 빛날까?</h2>
+          <p>태양은 불에 타는 것이 아니라 <b>핵융합</b>으로 빛을 냅니다.</p>
+        </div>
+        <ol class="tp-steps">
+          <li><em>1</em><b>수소 원자핵 4개</b><span>태양의 핵은 온도와 압력이 아주 높아요.</span></li>
+          <li><em>2</em><b>헬륨 원자핵 1개</b><span>수소 원자핵이 합쳐져 헬륨이 돼요.</span></li>
+          <li><em>3</em><b>줄어든 질량 → 에너지</b><span>합쳐질 때 아주 조금 줄어든 질량이 큰 에너지로 바뀌어 빛과 열이 돼요.</span></li>
+        </ol>
+        <ul class="tp-points">
+          <li><b>남은 시간</b>태양은 약 100억 년의 일생 중 절반쯤을 지났어요. 앞으로 약 50억 년 더 빛날 거예요.</li>
+          <li><b>지구에 주는 것</b>태양빛과 열 덕분에 물이 순환하고 식물이 광합성을 해요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">COLOR</div>
+          <h2>별의 색과 온도</h2>
+          <p>별의 색은 <b>표면 온도</b>를 알려 줍니다. 파란 별일수록 뜨겁고, 붉은 별일수록 차가워요.</p>
+        </div>
+        <div class="tp-scale" role="img" aria-label="별의 색과 표면 온도: 파란색 별이 가장 뜨겁고 붉은색 별이 가장 차갑다">
+          <div class="tp-scale-bar"></div>
+          <div class="tp-scale-labels">
+            <span><b>파란색</b>약 1만 ℃ 이상<small>리겔</small></span>
+            <span><b>흰색</b>약 1만 ℃<small>시리우스</small></span>
+            <span><b>노란색</b>약 5,500 ℃<small>태양</small></span>
+            <span><b>주황색</b>약 4,000 ℃<small>아크투르스</small></span>
+            <span><b>붉은색</b>약 3,000 ℃<small>베텔게우스</small></span>
+          </div>
+        </div>
+        <ul class="tp-points">
+          <li><b>불꽃과 같아요</b>가스레인지의 파란 불꽃이 붉은 촛불보다 뜨거운 것과 같은 원리예요.</li>
+          <li><b>밝기와는 달라요</b>붉은 별도 크기가 아주 크면 매우 밝게 보일 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">SPECTRUM</div>
+          <h2>별빛 스펙트럼</h2>
+          <p>멀리 있는 별에 가 보지 않아도 별의 성분을 알 수 있어요.</p>
+        </div>
+        <div class="tp-spectrum" role="img" aria-label="무지개 색 띠 사이에 검은 선이 있는 별빛 스펙트럼">
+          <i style="left:14%"></i><i style="left:22%"></i><i style="left:47%"></i><i style="left:49%"></i><i style="left:61%"></i><i style="left:83%"></i>
+        </div>
+        <p class="tp-cap">별빛을 프리즘으로 나누면 무지개 띠 사이에 <b>검은 선(흡수선)</b>이 보여요. 원소마다 선이 생기는 자리가 정해져 있어서, 선의 위치를 보면 별이 무엇으로 이루어졌는지 알 수 있어요.</p>
+        <ul class="tp-points">
+          <li><b>알 수 있는 것</b>별을 이루는 원소, 표면 온도, 그리고 별이 우리에게서 멀어지는지 다가오는지.</li>
+          <li><b>알아낸 사실</b>태양과 대부분의 별은 수소와 헬륨이 가장 많아요.</li>
+        </ul>
+      </section>
+      <section class="cell span-2 tp-wide">
+        <div class="cell-head">
+          <div class="eyebrow">LIFE OF A STAR</div>
+          <h2>별의 일생</h2>
+          <p>별은 성운에서 태어나 주계열성으로 오래 빛나고, <b>질량</b>에 따라 다른 마지막을 맞습니다.</p>
+        </div>
+        <ol class="tp-steps">
+          <li><em>탄생</em><b>성운</b><span>가스와 먼지 구름이 중력으로 뭉쳐요.</span></li>
+          <li><em>아기 별</em><b>원시별</b><span>뭉친 덩어리가 뜨거워지며 빛나기 시작해요.</span></li>
+          <li><em>어른 별</em><b>주계열성</b><span>핵융합으로 안정되게 빛나요. 별의 일생 대부분이 이 시기예요. (태양은 약 100억 년)</span></li>
+        </ol>
+        <div class="tp-branch">
+          <h3>태양 정도의 별</h3>
+        <ol class="tp-steps tp-steps-sm">
+          <li><em></em><b>적색 거성</b><span>부풀어 커지고 붉어져요.</span></li>
+          <li><em></em><b>행성상 성운</b><span>바깥층이 우주로 퍼져요.</span></li>
+          <li><em></em><b>백색 왜성</b><span>지구만 한 크기의 뜨거운 중심만 남아 천천히 식어요.</span></li>
+        </ol>
+          <h3>태양보다 훨씬 무거운 별</h3>
+        <ol class="tp-steps tp-steps-sm">
+          <li><em></em><b>초거성</b><span>적색 거성보다 훨씬 커져요.</span></li>
+          <li><em></em><b>초신성 폭발</b><span>엄청난 폭발로 무거운 원소를 우주에 흩뿌려요.</span></li>
+          <li><em></em><b>중성자별 · 블랙홀</b><span>남은 중심이 아주 무거우면 블랙홀이 돼요.</span></li>
+        </ol>
+        </div>
+      </section>
+    </div>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="eyebrow">MORE</div>
+        <h2>더 알아보기</h2>
+        <p>별에 관한 재미있는 이야기들입니다.</p>
+      </div>
+      <div class="topic-grid">
+        <div class="topic">
+          <div class="icon icon-star"></div>
+          <h3>흑점</h3>
+          <p>주변보다 온도가 낮아서 검게 보이는 부분이에요. 약 11년마다 많아졌다 줄어들기를 되풀이해요.</p>
+          <span class="tag">SUNSPOT</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-galaxy"></div>
+          <h3>별의 밝기 등급</h3>
+          <p>등급 숫자가 작을수록 밝아요. 1등급 별은 6등급 별보다 약 100배 밝아요.</p>
+          <span class="tag">MAGNITUDE</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-kuiper"></div>
+          <h3>연주 시차</h3>
+          <p>지구가 태양을 돌기 때문에 가까운 별의 위치가 조금씩 달라 보여요. 이 차이로 별까지의 거리를 재요.</p>
+          <span class="tag">PARALLAX</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-bigbang"></div>
+          <h3>쌍성</h3>
+          <p>두 별이 서로의 둘레를 도는 별이에요. 밤하늘의 많은 별이 이렇게 짝을 이루고 있어요.</p>
+          <span class="tag">BINARY STAR</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-exam">
+      <div>
+        <div class="eyebrow">CHECK</div>
+        <h2>태양과 항성 실력 확인하기</h2>
+        <p>시험지에서 <b>태양과 항성</b> 분야 문제만 골라 풀어 볼 수 있어요. 채점하면 해설과 오답풀이도 보여 줘요.</p>
+      </div>
+      <a class="btn btn-primary" href="exam.html?cat=%ED%95%AD%EC%84%B1">이 분야 시험 보기 →</a>
+    </section>
+
+    <div class="page-nav">
+      <a href="index.html#topics" class="btn btn-ghost">← 탐구 주제</a>
+      <a href="solar.html" class="btn btn-ghost">태양계 행성 →</a>
+    </div>
+
+    <footer>
+      <span>© 2026 예랑 우주과학 탐구실</span>
+      <span>Keep looking up ✦</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>블랙홀 · 예랑 우주과학 탐구실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-topic">
+<canvas id="stars"></canvas>
+<div class="nebula"></div>
+
+<header>
+  <a href="index.html" class="logo"><span class="logo-orb"></span>예랑 우주과학 탐구실</a>
+  <nav>
+    <a href="index.html#topics" class="active">탐구 주제</a>
+    <a href="solar.html">태양계</a>
+    <a href="solar3d.html">태양계 3D</a>
+    <a href="index.html#facts">우주 상식</a>
+    <a href="exam.html">문제 풀기</a>
+  </nav>
+</header>
+
+<div class="layout no-aside">
+  <main>
+    <section class="page-hero">
+      <div class="breadcrumb"><a href="index.html">홈</a> / <a href="index.html#topics">탐구 주제</a> / 블랙홀</div>
+      <div class="eyebrow">BLACK HOLE</div>
+      <h1>빛도 빠져나올 수 없는 <span class="grad">블랙홀</span></h1>
+      <p>블랙홀은 질량이 아주 좁은 곳에 모여 <b>중력이 매우 강해서 빛조차 빠져나올 수 없는</b> 천체입니다. 보이지 않는 블랙홀을 과학자들이 어떻게 찾아내는지 알아봅니다.</p>
+      <div class="stats">
+        <div class="stat"><b>2019년</b><span>처음 공개된 블랙홀 사진</span></div>
+        <div class="stat"><b>약 400만 배</b><span>우리은하 중심 블랙홀 (태양 질량의)</span></div>
+        <div class="stat"><b>0</b><span>블랙홀에서 빠져나오는 빛</span></div>
+      </div>
+    </section>
+
+    <div class="split-grid">
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">STRUCTURE</div>
+          <h2>블랙홀의 생김새</h2>
+          <p>블랙홀 자체는 검지만, 둘레의 물질이 밝게 빛나요. (상상 그림)</p>
+        </div>
+        <figure class="tp-fig" role="img" aria-label="블랙홀의 구조: 가운데 특이점, 그 둘레의 사건의 지평선, 주변을 도는 강착 원반, 위아래로 뿜어 나오는 제트">
+          <svg viewBox="0 0 420 250" aria-hidden="true">
+            <defs>
+              <radialGradient id="disk" cx="50%" cy="50%" r="50%"><stop offset=".45" stop-color="#ffcc66" stop-opacity="0"/><stop offset=".55" stop-color="#ffd27a"/><stop offset=".8" stop-color="#ff7a1a" stop-opacity=".8"/><stop offset="1" stop-color="#ff4d00" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path d="M170 125 L158 10 L182 10 Z" fill="#8fb0ff" opacity=".45"/>
+            <path d="M170 125 L158 240 L182 240 Z" fill="#8fb0ff" opacity=".45"/>
+            <ellipse cx="170" cy="125" rx="150" ry="42" fill="url(#disk)"/>
+            <circle cx="170" cy="125" r="40" fill="#000" stroke="#ffb36b" stroke-width="2"/>
+            <ellipse cx="170" cy="134" rx="150" ry="20" fill="none" stroke="#ffd27a" stroke-width="3" opacity=".7" stroke-dasharray="230 400" stroke-dashoffset="-20"/>
+            <circle cx="170" cy="125" r="2.5" fill="#fff"/>
+            <g stroke="#9aa6c8" stroke-width="1"><line x1="210" y1="112" x2="300" y2="62"/><line x1="290" y1="140" x2="312" y2="160"/><line x1="182" y1="30" x2="300" y2="30"/><line x1="172" y1="125" x2="300" y2="112"/></g>
+            <text x="306" y="34">제트</text>
+            <text x="306" y="66">사건의 지평선</text>
+            <text x="306" y="116">특이점</text>
+            <text x="300" y="176">강착 원반</text>
+          </svg>
+        </figure>
+        <ul class="tp-points">
+          <li><b>사건의 지평선</b>한 번 들어가면 빛도 다시 나올 수 없는 경계예요. 블랙홀의 "크기"라고 할 수 있어요.</li>
+          <li><b>강착 원반</b>빨려 드는 가스가 소용돌이치며 돌다가 마찰로 아주 뜨거워져 밝게 빛나요.</li>
+          <li><b>제트</b>일부 블랙홀은 양쪽 극 방향으로 물질을 아주 빠르게 뿜어내요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">ESCAPE VELOCITY</div>
+          <h2>왜 빛도 못 빠져나올까?</h2>
+          <p>천체를 벗어나려면 <b>탈출 속도</b>보다 빨라야 해요. 중력이 셀수록 탈출 속도가 커져요.</p>
+        </div>
+        <div class="tp-bars" role="img" aria-label="탈출 속도 비교: 달 2.4, 지구 11.2, 태양 618, 블랙홀은 빛의 속도 30만 킬로미터 매초보다 큼">
+          <div><span>달</span><i style="--w:2%"></i><b>약 2.4 km/s</b></div>
+          <div><span>지구</span><i style="--w:4%"></i><b>약 11.2 km/s</b></div>
+          <div><span>태양</span><i style="--w:18%"></i><b>약 618 km/s</b></div>
+          <div class="hot"><span>블랙홀</span><i style="--w:100%"></i><b>빛의 속도(약 30만 km/s)보다 큼</b></div>
+        </div>
+        <p class="tp-cap">막대 길이는 실제 비율이 아니에요. 블랙홀은 차이가 너무 커서 끝까지 그렸어요.</p>
+        <ul class="tp-points">
+          <li><b>공 던지기로 생각하면</b>공을 아주 빠르게 던지면 지구를 벗어날 수 있지만, 블랙홀에서는 가장 빠른 빛도 되돌아와요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">BIRTH</div>
+          <h2>블랙홀은 어떻게 생길까?</h2>
+          <p>아주 무거운 별이 일생을 마칠 때 생겨요.</p>
+        </div>
+        <ol class="tp-steps">
+          <li><em>1</em><b>아주 무거운 별</b><span>태양보다 수십 배 무거운 별이 연료를 다 써요.</span></li>
+          <li><em>2</em><b>중력 붕괴</b><span>안쪽을 버티던 힘이 사라져 중심이 한순간에 쪼그라들어요.</span></li>
+          <li><em>3</em><b>초신성 폭발</b><span>바깥층은 폭발하며 우주로 흩어져요.</span></li>
+          <li><em>4</em><b>블랙홀</b><span>남은 중심이 너무 무거우면 블랙홀이 돼요.</span></li>
+        </ol>
+        <ul class="tp-points">
+          <li><b>항성 블랙홀</b>별이 무너져 생긴 블랙홀. 태양 질량의 몇 배~수십 배예요.</li>
+          <li><b>초대질량 블랙홀</b>은하 중심에 있는 블랙홀. 태양 질량의 수백만~수십억 배예요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">MYTH</div>
+          <h2>블랙홀은 우주 진공청소기?</h2>
+          <p>아니에요! 멀리 떨어져 있으면 같은 질량의 별과 똑같은 중력을 줘요.</p>
+        </div>
+        <ul class="tp-points">
+          <li><b>태양이 블랙홀이 된다면?</b>(실제로는 그럴 수 없지만) 질량이 같다면 지구는 지금 궤도를 그대로 돌아요. 다만 빛과 열이 없어 매우 추워지겠죠.</li>
+          <li><b>가까이 가면</b>머리와 발에 작용하는 중력 차이가 커서 몸이 국수처럼 길게 늘어나요. 이를 "스파게티화"라고 해요.</li>
+          <li><b>블랙홀도 늙을까?</b>호킹은 블랙홀이 아주 조금씩 에너지를 내놓으며 증발할 수 있다고 예측했어요. 아직 관측되지는 않았어요.</li>
+        </ul>
+      </section>
+      <section class="cell span-2 tp-wide">
+        <div class="cell-head">
+          <div class="eyebrow">HOW WE SEE</div>
+          <h2>보이지 않는 블랙홀을 찾는 방법</h2>
+          <p>블랙홀은 직접 볼 수 없어서, <b>주변에 미치는 영향</b>으로 찾아냅니다.</p>
+        </div>
+        <ol class="tp-time">
+          <li><em>방법 1</em><b>주변 별의 움직임</b><span>우리은하 중심의 별들이 보이지 않는 무언가의 둘레를 아주 빠르게 돌아요. 이 연구는 2020년 노벨 물리학상을 받았어요.</span></li>
+          <li><em>방법 2</em><b>강착 원반의 X선</b><span>블랙홀로 빨려 드는 뜨거운 가스가 내는 강한 X선을 우주 망원경으로 관측해요.</span></li>
+          <li><em>방법 3</em><b>중력 렌즈</b><span>강한 중력이 빛의 길을 휘게 해서, 뒤에 있는 천체가 고리나 여러 개로 보여요.</span></li>
+          <li><em>방법 4</em><b>중력파</b><span>2015년, 블랙홀 두 개가 합쳐질 때 생긴 시공간의 물결(중력파)을 처음으로 검출했어요.</span></li>
+          <li><em>방법 5</em><b>블랙홀 그림자 사진</b><span>전 세계 전파 망원경을 연결한 사건 지평선 망원경(EHT)이 2019년 M87 은하, 2022년 우리은하 중심 블랙홀의 그림자를 찍었어요.</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="eyebrow">MORE</div>
+        <h2>더 알아보기</h2>
+        <p>블랙홀과 함께 알아 두면 좋은 이야기들입니다.</p>
+      </div>
+      <div class="topic-grid">
+        <div class="topic">
+          <div class="icon icon-kuiper"></div>
+          <h3>중성자별</h3>
+          <p>블랙홀이 되지 못한 무거운 별의 중심이에요. 지름은 약 20km인데, 각설탕 한 개 크기만 떼어 내도 수억 톤이나 돼요.</p>
+          <span class="tag">NEUTRON STAR</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-star"></div>
+          <h3>백색 왜성</h3>
+          <p>태양 정도의 별이 남기는 중심이에요. 지구만 한 크기에 태양 질량의 절반 이상이 들어 있어요.</p>
+          <span class="tag">WHITE DWARF</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-galaxy"></div>
+          <h3>퀘이사</h3>
+          <p>먼 은하 중심의 초대질량 블랙홀 둘레가 아주 밝게 빛나는 천체예요. 은하 전체보다 밝기도 해요.</p>
+          <span class="tag">QUASAR</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-blackhole"></div>
+          <h3>시간이 느려지는 곳</h3>
+          <p>중력이 강한 곳일수록 시간이 느리게 흘러요. 블랙홀 가까이에서는 이 효과가 아주 커져요.</p>
+          <span class="tag">RELATIVITY</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-exam">
+      <div>
+        <div class="eyebrow">CHECK</div>
+        <h2>블랙홀 실력 확인하기</h2>
+        <p>시험지에서 <b>블랙홀</b> 분야 문제만 골라 풀어 볼 수 있어요. 채점하면 해설과 오답풀이도 보여 줘요.</p>
+      </div>
+      <a class="btn btn-primary" href="exam.html?cat=%EB%B8%94%EB%9E%99%ED%99%80">이 분야 시험 보기 →</a>
+    </section>
+
+    <div class="page-nav">
+      <a href="galaxy.html" class="btn btn-ghost">← 은하와 우주 구조</a>
+      <a href="cosmology.html" class="btn btn-ghost">빅뱅과 우주 팽창 →</a>
+    </div>
+
+    <footer>
+      <span>© 2026 예랑 우주과학 탐구실</span>
+      <span>Keep looking up ✦</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

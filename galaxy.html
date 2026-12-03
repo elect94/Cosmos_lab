@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>은하와 우주 구조 · 예랑 우주과학 탐구실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-topic">
+<canvas id="stars"></canvas>
+<div class="nebula"></div>
+
+<header>
+  <a href="index.html" class="logo"><span class="logo-orb"></span>예랑 우주과학 탐구실</a>
+  <nav>
+    <a href="index.html#topics" class="active">탐구 주제</a>
+    <a href="solar.html">태양계</a>
+    <a href="solar3d.html">태양계 3D</a>
+    <a href="index.html#facts">우주 상식</a>
+    <a href="exam.html">문제 풀기</a>
+  </nav>
+</header>
+
+<div class="layout no-aside">
+  <main>
+    <section class="page-hero">
+      <div class="breadcrumb"><a href="index.html">홈</a> / <a href="index.html#topics">탐구 주제</a> / 은하와 우주 구조</div>
+      <div class="eyebrow">GALAXIES</div>
+      <h1>은하와 <span class="grad">우주 구조</span></h1>
+      <p>은하는 수많은 별과 가스, 먼지가 중력으로 모인 거대한 무리입니다. 우리가 사는 <b>우리은하</b>의 모양과, 우주에 펼쳐진 은하들의 모습을 살펴봅니다.</p>
+      <div class="stats">
+        <div class="stat"><b>약 10만 광년</b><span>우리은하의 지름</span></div>
+        <div class="stat"><b>수천억 개</b><span>우리은하에 있는 별</span></div>
+        <div class="stat"><b>약 250만 광년</b><span>안드로메다은하까지 거리</span></div>
+      </div>
+    </section>
+
+    <div class="split-grid">
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">MILKY WAY</div>
+          <h2>우리은하의 모양</h2>
+          <p>우리은하 밖으로 나가 본 사람은 없지만, 별의 분포를 관측해 모양을 알아냈어요.</p>
+        </div>
+        <figure class="tp-fig" role="img" aria-label="우리은하를 위에서 보면 막대 나선 모양, 옆에서 보면 가운데가 볼록한 원반 모양">
+          <svg viewBox="0 0 420 230" aria-hidden="true">
+            <defs>
+              <radialGradient id="mwCore"><stop offset="0" stop-color="#fff8dc"/><stop offset=".5" stop-color="#ffd98a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+              <radialGradient id="mwDisk"><stop offset="0" stop-color="#9fb4ff" stop-opacity=".35"/><stop offset="1" stop-color="#9fb4ff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <text x="20" y="22">위에서 본 모습</text>
+            <circle cx="105" cy="122" r="92" fill="url(#mwDisk)"/>
+            <g fill="none" stroke="#a9bbff" stroke-width="7" stroke-linecap="round" opacity=".75">
+              <path d="M80 112 C 40 120 30 170 80 196 C 130 220 190 180 190 130"/>
+              <path d="M130 132 C 170 124 180 74 130 48 C 80 24 20 64 20 114"/>
+            </g>
+            <rect x="78" y="114" width="54" height="16" rx="8" fill="#ffe3a3" transform="rotate(-20 105 122)"/>
+            <circle cx="105" cy="122" r="22" fill="url(#mwCore)"/>
+            <circle cx="160" cy="176" r="5" fill="#fff" stroke="#ffb020" stroke-width="3"/>
+            <text x="150" y="214">★ 태양계</text>
+            <text x="250" y="22">옆에서 본 모습</text>
+            <ellipse cx="320" cy="122" rx="92" ry="9" fill="#a9bbff" opacity=".55"/>
+            <ellipse cx="320" cy="122" rx="30" ry="22" fill="url(#mwCore)"/>
+            <circle cx="372" cy="122" r="4" fill="#fff" stroke="#ffb020" stroke-width="3"/>
+            <text x="270" y="176">볼록한 원반</text>
+          </svg>
+        </figure>
+        <ul class="tp-points">
+          <li><b>위에서 보면</b>중심에 막대 모양 구조가 있고 나선팔이 휘감긴 <b>막대 나선</b> 모양이에요.</li>
+          <li><b>옆에서 보면</b>납작한 원반의 가운데가 볼록하게 솟아 있어요.</li>
+          <li><b>태양계의 자리</b>중심에서 약 3만 광년 떨어진 나선팔 근처, 원반의 중간쯤이에요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">GALAXY RIVER</div>
+          <h2>밤하늘의 은하수</h2>
+          <p>은하수는 우리은하를 <b>안에서 바라본 모습</b>입니다.</p>
+        </div>
+        <ul class="tp-points">
+          <li><b>왜 띠 모양일까?</b>우리는 납작한 원반 안에 있어서, 원반 쪽을 보면 별이 빽빽하게 겹쳐 희미한 빛의 띠로 보여요.</li>
+          <li><b>언제 잘 보일까?</b>우리나라에서는 여름철 밤에 남쪽 궁수자리 쪽(은하 중심 방향)이 가장 넓고 밝아요.</li>
+          <li><b>어디서 볼까?</b>도시 불빛이 없는 어두운 곳에서, 달이 없는 맑은 밤에 잘 보여요.</li>
+          <li><b>검은 틈</b>은하수 중간중간 어두운 부분은 별빛을 가리는 먼지 구름(암흑 성운)이에요.</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">HUBBLE TYPES</div>
+          <h2>은하의 모양 나누기</h2>
+          <p>허블은 은하를 생김새에 따라 나누었어요.</p>
+        </div>
+        <figure class="tp-fig" role="img" aria-label="은하의 네 가지 모양: 타원, 나선, 막대 나선, 불규칙">
+          <svg viewBox="0 0 420 120" aria-hidden="true">
+            <defs><radialGradient id="gE"><stop offset="0" stop-color="#ffe9c4"/><stop offset="1" stop-color="#ffe9c4" stop-opacity="0"/></radialGradient></defs>
+            <ellipse cx="52" cy="52" rx="38" ry="26" fill="url(#gE)"/>
+            <g fill="none" stroke="#b6c4ff" stroke-width="4" stroke-linecap="round"><path d="M150 52 c-22 4-26 30 0 34 c26 4 34-24 18-38"/><path d="M150 52 c22-4 26-30 0-34 c-26-4-34 24-18 38"/></g>
+            <circle cx="150" cy="52" r="7" fill="#fff3d0"/>
+            <g fill="none" stroke="#b6c4ff" stroke-width="4" stroke-linecap="round"><path d="M236 52 c-8 14-2 34 20 34"/><path d="M276 52 c8-14 2-34-20-34"/></g>
+            <rect x="234" y="47" width="44" height="10" rx="5" fill="#fff3d0"/>
+            <g fill="#c8d2ff"><circle cx="350" cy="40" r="6"/><circle cx="368" cy="58" r="9" opacity=".7"/><circle cx="342" cy="66" r="5" opacity=".8"/><circle cx="384" cy="36" r="4"/><circle cx="360" cy="78" r="4" opacity=".6"/></g>
+            <text x="20" y="110">타원 은하</text><text x="118" y="110">나선 은하</text><text x="212" y="110">막대 나선 은하</text><text x="320" y="110">불규칙 은하</text>
+          </svg>
+        </figure>
+        <ul class="tp-points">
+          <li><b>타원 은하</b>나선팔 없이 공이나 타원 모양. 늙은 별이 많아요. 예) M87</li>
+          <li><b>나선 은하</b>가운데 핵과 휘감긴 나선팔이 있어요. 예) 안드로메다은하</li>
+          <li><b>막대 나선 은하</b>핵을 가로지르는 막대 끝에서 나선팔이 뻗어요. 예) 우리은하</li>
+          <li><b>불규칙 은하</b>정해진 모양이 없어요. 예) 대마젤란은하</li>
+        </ul>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <div class="eyebrow">STAR CLUSTERS</div>
+          <h2>성단과 성운</h2>
+          <p>은하 안에는 별이 모인 <b>성단</b>과 가스 구름인 <b>성운</b>이 있어요.</p>
+        </div>
+        <ul class="tp-points">
+          <li><b>산개 성단</b>젊은 별 수십~수천 개가 엉성하게 모여 있어요. 예) 플레이아데스 성단</li>
+          <li><b>구상 성단</b>늙은 별 수만~수십만 개가 공 모양으로 빽빽하게 모여 있어요.</li>
+          <li><b>방출 성운</b>가까운 뜨거운 별의 빛을 받아 스스로 붉게 빛나요.</li>
+          <li><b>반사 성운 · 암흑 성운</b>별빛을 반사해 푸르게 보이거나, 뒤쪽 빛을 가려 검게 보여요.</li>
+        </ul>
+      </section>
+      <section class="cell span-2 tp-wide">
+        <div class="cell-head">
+          <div class="eyebrow">LARGE-SCALE STRUCTURE</div>
+          <h2>우주의 거대 구조</h2>
+          <p>은하들도 모여서 더 큰 무리를 이룹니다. 우리 주소를 점점 넓혀 볼까요?</p>
+        </div>
+        <ol class="tp-steps">
+          <li><em>1</em><b>태양계</b><span>태양과 8개의 행성</span></li>
+          <li><em>2</em><b>우리은하</b><span>지름 약 10만 광년, 별 수천억 개</span></li>
+          <li><em>3</em><b>국부 은하군</b><span>우리은하·안드로메다은하 등 은하 수십 개, 약 1,000만 광년</span></li>
+          <li><em>4</em><b>초은하단</b><span>은하군과 은하단 수십~수백 개, 수억 광년</span></li>
+          <li><em>5</em><b>우주 거대 구조</b><span>은하들이 그물처럼 이어지고, 사이에 텅 빈 공간(거대 공동)이 있어요.</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="eyebrow">MORE</div>
+        <h2>더 알아보기</h2>
+        <p>은하에 관한 재미있는 이야기들입니다.</p>
+      </div>
+      <div class="topic-grid">
+        <div class="topic">
+          <div class="icon icon-galaxy"></div>
+          <h3>안드로메다은하</h3>
+          <p>맨눈으로 볼 수 있는 가장 먼 천체 중 하나예요. 약 40억~50억 년 뒤 우리은하와 만나 합쳐질 것으로 예상돼요.</p>
+          <span class="tag">ANDROMEDA</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-kuiper"></div>
+          <h3>마젤란은하</h3>
+          <p>남반구 하늘에서 보이는 작은 은하 두 개예요. 우리은하 둘레를 도는 위성 은하예요.</p>
+          <span class="tag">MAGELLANIC</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-blackhole"></div>
+          <h3>은하 중심의 블랙홀</h3>
+          <p>우리은하 중심에는 태양 질량의 약 400만 배인 블랙홀 "궁수자리 A*"가 있어요.</p>
+          <span class="tag">SGR A*</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-bigbang"></div>
+          <h3>광년</h3>
+          <p>빛이 1년 동안 가는 거리로, 약 9조 5천억 km예요. 은하처럼 먼 거리를 잴 때 써요.</p>
+          <span class="tag">LIGHT-YEAR</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-exam">
+      <div>
+        <div class="eyebrow">CHECK</div>
+        <h2>은하와 우주 구조 실력 확인하기</h2>
+        <p>시험지에서 <b>은하와 우주 구조</b> 분야 문제만 골라 풀어 볼 수 있어요. 채점하면 해설과 오답풀이도 보여 줘요.</p>
+      </div>
+      <a class="btn btn-primary" href="exam.html?cat=%EC%9D%80%ED%95%98">이 분야 시험 보기 →</a>
+    </section>
+
+    <div class="page-nav">
+      <a href="solar.html" class="btn btn-ghost">← 태양계 행성</a>
+      <a href="blackhole.html" class="btn btn-ghost">블랙홀 →</a>
+    </div>
+
+    <footer>
+      <span>© 2026 예랑 우주과학 탐구실</span>
+      <span>Keep looking up ✦</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
