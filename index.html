@@ -19,22 +19,21 @@
     <a href="solar.html">태양계</a>
     <a href="solar3d.html">태양계 3D</a>
     <a href="#facts">우주 상식</a>
-    <a href="#quiz" onclick="openSidebar()">문제 풀기</a>
+    <a href="exam.html">문제 풀기</a>
   </nav>
-  <button class="menu-btn" onclick="toggleSidebar()" aria-controls="quiz">문제 카드 ☰</button>
 </header>
 
-<div class="layout">
+<div class="layout no-aside">
   <main>
     <!-- Hero -->
     <section class="hero">
       <div class="planet"></div>
       <div class="eyebrow">SPACE · SCIENCE · EXPLORE</div>
       <h1>끝없는 우주를<br><span class="grad">과학으로 탐험하다</span></h1>
-      <p>태양계의 행성부터 별의 일생, 은하와 블랙홀까지. 우주과학의 핵심 개념을 배우고 오른쪽 문제 카드로 바로 실력을 확인해 보세요.</p>
+      <p>태양계의 행성부터 별의 일생, 은하와 블랙홀까지. 우주과학의 핵심 개념을 배우고, 시험지로 실력을 확인해 보세요.</p>
       <div class="hero-actions">
         <a href="#topics" class="btn btn-primary">탐구 시작하기</a>
-        <a href="#quiz" class="btn btn-ghost" onclick="openSidebar()">문제 풀어보기</a>
+        <a href="exam.html" class="btn btn-ghost">시험 보러 가기 →</a>
       </div>
       <div class="stats">
         <div class="stat"><b>8</b><span>태양계 행성</span></div>
@@ -126,25 +125,8 @@
     </footer>
   </main>
 
-  <!-- Sidebar: quiz cards -->
-  <aside id="quiz">
-    <div class="side-head">
-      <div class="row">
-        <h2>오늘의 우주 문제</h2>
-        <div class="score">점수 <b id="score">0</b> / <span id="total">0</span></div>
-        <button class="side-close" onclick="closeSidebar()" aria-label="문제 카드 닫기">✕</button>
-      </div>
-      <div class="progress"><i id="bar"></i></div>
-      <div class="filters" id="filters"></div>
-    </div>
-    <div class="cards" id="cards"></div>
-    <div class="side-foot">
-      <button class="btn btn-ghost" onclick="resetQuiz()">↺ 다시 풀기</button>
-    </div>
-  </aside>
 </div>
 
-<script src="data/questions.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

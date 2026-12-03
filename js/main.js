@@ -148,11 +148,11 @@ if (planetCards) {
 let questions = [];
 const keys = ['A', 'B', 'C', 'D'];
 let state = {};   // idx -> chosen option
-// 사이드바의 data-filter로 페이지별 기본 분야를 정함 (solar.html → 태양계)
+// 팝업의 data-filter로 페이지별 기본 분야를 정함 (solar.html → 태양계)
 let filter = document.getElementById('quiz')?.dataset.filter || '전체';
 let planetChip = null;   // 팝업에서 행성별 문제가 있을 때 보여 줄 행성 이름 칩
 // 행성별 문제(planet 값이 있는 문제)는 그 행성 칩을 골랐을 때만 보이고,
-// 홈 사이드바의 '전체'·'태양계' 등에는 기본 문제만 나온다.
+// '전체'·'태양계'에는 기본 문제만 나온다.
 const inFilter = q => q.planet ? filter === q.planet : (filter === '전체' || q.cat === filter);
 const visibleIdx = () => questions.map((q, i) => i).filter(i => inFilter(questions[i]));
 
@@ -161,7 +161,7 @@ function renderFilters() {
   document.getElementById('filters').innerHTML = cats.map(c =>
     `<button class="chip ${c === filter ? 'active' : ''}" onclick="setFilter('${c}')">${c}</button>`).join('');
 }
-// 분야를 바꾸면: 사이드바는 처음부터, 팝업은 아직 안 푼 첫 문제부터
+// 분야를 바꾸면 아직 안 푼 첫 문제부터
 function setFilter(c) {
   filter = c;
   const idx = visibleIdx();
@@ -171,8 +171,6 @@ function setFilter(c) {
   renderFilters(); renderCards();
 }
 
-// 팝업(solar.html)이면 한 문제씩 넘기는 슬라이드형, 사이드바(index.html)면 목록형
-const isSlideMode = () => document.getElementById('quiz')?.classList.contains('modal');
 let slide = 0;        // 지금 보고 있는 문제 순서 (0부터). 문제 수와 같으면 결과 화면
 let slideDir = '';    // 'next' | 'prev' → 넘어가는 방향 애니메이션
 
@@ -231,13 +229,7 @@ function retryWrong() {
 function renderCards() {
   const wrap = document.getElementById('cards');
   const idx = visibleIdx();
-  if (!isSlideMode()) {                       // 목록형 (홈 사이드바)
-    wrap.innerHTML = idx.map(cardHTML).join('');
-    updateScore();
-    return;
-  }
-
-  // ----- 슬라이드형 (태양계 팝업) -----
+  // 한 문제씩 넘기는 슬라이드형 (태양계·3D 페이지의 팝업)
   slide = Math.max(0, Math.min(slide, idx.length));
   const dots = `<div class="slide-dots">${idx.map((k, n) => {
     const st = state[k] === undefined ? '' : state[k] === questions[k].a ? 'ok' : 'bad';
@@ -312,7 +304,7 @@ function answer(i, j) {
   slideDir = '';
   renderCards();
   // 슬라이드형이면 답을 고른 뒤 '다음 문제' 버튼에 포커스 → Enter로 바로 넘어감
-  if (isSlideMode()) document.querySelector('.slide-next')?.focus();
+  document.querySelector('.slide-next')?.focus();
 }
 
 // 점수·진행 바는 지금 보이는 문제 기준
@@ -331,42 +323,10 @@ function resetQuiz() {
   document.getElementById('cards').scrollTop = 0;
 }
 
-/* ---------- Mobile sidebar (index.html) ---------- */
-// 휴대폰(860px 이하)에서는 문제 카드가 오른쪽 서랍이 된다.
-// 닫혀 있을 때는 inert(누를 수 없음)로 만들어 키보드 초점이 숨은 서랍에 들어가지 않게 한다.
-const drawerMq = matchMedia('(max-width: 860px)');
-const sideEl = () => { const el = document.getElementById('quiz'); return el && el.tagName === 'ASIDE' ? el : null; };
-function syncSidebar() {
-  const el = sideEl();
-  if (!el) return;
-  el.inert = drawerMq.matches && !el.classList.contains('open');
-  document.querySelector('.menu-btn')?.setAttribute('aria-expanded', el.classList.contains('open'));
-}
-function toggleSidebar() { sideEl()?.classList.toggle('open'); syncSidebar(); }
-function openSidebar() { sideEl()?.classList.add('open'); syncSidebar(); }
-function closeSidebar() { sideEl()?.classList.remove('open'); syncSidebar(); }
-if (sideEl()) {
-  syncSidebar();
-  drawerMq.addEventListener('change', syncSidebar);
-  // 서랍 바깥을 누르면 닫기 (여는 버튼·링크는 제외)
-  document.addEventListener('click', e => {
-    if (!sideEl().classList.contains('open') || !drawerMq.matches) return;
-    if (e.target.closest('#quiz, .menu-btn, a[href="#quiz"]')) return;
-    closeSidebar();
-  });
-  // Esc 키로 닫기
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape' && sideEl().classList.contains('open') && drawerMq.matches) {
-      closeSidebar(); document.querySelector('.menu-btn')?.focus();
-    }
-  });
-}
-
 /* ---------- 문제 팝업 (solar.html) ---------- */
 let lastFocus = null;
 function openQuiz(planetName) {
   const modal = document.getElementById('quiz');
-  if (!modal.classList.contains('modal')) return openSidebar();
   const p = planets.find(x => x.name === planetName);
   document.getElementById('quizEyebrow').textContent = p ? p.en : 'SOLAR SYSTEM';
   // 그 행성 전용 문제가 있으면 그 문제만, 없으면 태양계 문제 전체
@@ -516,4 +476,5 @@ function loadQuestions() {
   renderFilters();
   renderCards();
 }
-loadQuestions();
+// 문제 팝업이 있는 페이지(solar.html, solar3d.html)에서만
+if (document.getElementById('quiz')) loadQuestions();

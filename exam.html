@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시험지 · 예랑 우주과학 탐구실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-exam">
+<canvas id="stars"></canvas>
+<div class="nebula"></div>
+
+<header>
+  <a href="index.html" class="logo"><span class="logo-orb"></span>예랑 우주과학 탐구실</a>
+  <nav>
+    <a href="index.html#topics">탐구 주제</a>
+    <a href="solar.html">태양계</a>
+    <a href="solar3d.html">태양계 3D</a>
+    <a href="index.html#facts">우주 상식</a>
+    <a href="exam.html" class="active">문제 풀기</a>
+  </nav>
+</header>
+
+<div class="layout no-aside">
+  <main>
+    <section class="page-hero exam-hero">
+      <div class="breadcrumb"><a href="index.html">홈</a> / 시험지</div>
+      <div class="eyebrow">SPACE SCIENCE EXAM</div>
+      <h1>우주과학 <span class="grad">시험지</span></h1>
+      <p>중학교 과학 수준 · 5지선다. 고른 답은 자동으로 저장되니, 나눠서 풀어도 괜찮아요.</p>
+    </section>
+
+    <!-- 1) 시험 고르기 -->
+    <section class="exam-start" id="examStart" hidden>
+      <div class="exam-modes">
+        <button class="exam-mode" type="button" data-mode="full">
+          <span class="eyebrow">FULL TEST</span>
+          <b>전체 시험</b>
+          <span class="exam-mode-info">100문항 · 100분</span>
+          <small>6개 분야의 문제를 모두 풀어요.</small>
+        </button>
+        <button class="exam-mode" type="button" data-mode="short">
+          <span class="eyebrow">SHORT TEST</span>
+          <b>짧은 시험</b>
+          <span class="exam-mode-info">25문항 · 25분</span>
+          <small>100문제 중 25문제를 분야별로 골고루 뽑아요. 볼 때마다 문제가 달라져요.</small>
+        </button>
+      </div>
+      <label class="exam-check"><input type="checkbox" id="useTimer" checked> 시험 시간 타이머 쓰기 <span>(1문항에 1분 · 시간이 끝나면 자동으로 제출)</span></label>
+
+      <div class="exam-info">
+        <h2>문제 구성</h2>
+        <div class="exam-cats" id="examCats"></div>
+        <ul class="exam-rules">
+          <li>보기 ①~⑤ 중 알맞은 것을 <b>하나</b> 고르세요. 고른 답은 다시 바꿀 수 있어요.</li>
+          <li>정답 번호는 ①~⑤가 <b>똑같은 개수</b>로 나와요. 찍기보다 실력으로!</li>
+          <li>제출하면 바로 채점하고, 문제마다 <b>정답 · 해설 · 내가 고른 답이 틀린 이유</b>를 보여 줘요.</li>
+        </ul>
+        <div class="exam-print-row">
+          <span>종이로 풀기:</span>
+          <button class="btn btn-ghost" type="button" data-print="paper" data-print-full>🖨 전체 시험지 인쇄</button>
+          <button class="btn btn-ghost" type="button" data-print="key" data-print-full>🖨 전체 정답지 인쇄</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) 시험지 -->
+    <section class="exam-paper" id="examPaper" hidden>
+      <div class="exam-bar">
+        <div>
+          <div class="eyebrow" id="examModeEn">FULL TEST</div>
+          <h2 id="examModeName">전체 시험</h2>
+        </div>
+        <div class="exam-bar-btns">
+          <button class="btn btn-ghost" type="button" data-print="paper">🖨 시험지 인쇄</button>
+          <button class="btn btn-ghost" type="button" data-print="key">🖨 정답지 인쇄</button>
+          <button class="btn btn-ghost" type="button" id="examQuit">처음으로</button>
+        </div>
+      </div>
+
+      <div id="examResult"></div>
+
+      <div class="exam-body">
+        <ol class="exam-list" id="examList"></ol>
+
+        <!-- 답안표(OMR): PC는 오른쪽, 휴대폰은 아래쪽 -->
+        <div class="omr" id="omr">
+          <div class="omr-head">
+            <button class="omr-toggle" type="button" id="omrToggle" aria-expanded="false" aria-controls="omrGrid">
+              <span>답안표<span class="omr-m">·제출</span></span><b id="omrCount">0 / 0</b><i aria-hidden="true">▲</i>
+            </button>
+            <div class="omr-timer" id="omrTimer" role="timer" hidden></div>
+          </div>
+          <div class="omr-grid" id="omrGrid"></div>
+          <button class="btn btn-primary omr-submit" type="button" id="examSubmit">제출하고 채점하기</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 예랑 우주과학 탐구실</span>
+      <span>Keep looking up ✦</span>
+    </footer>
+  </main>
+</div>
+
+<!-- 인쇄할 때만 보이는 영역 (js/exam.js가 채움) -->
+<div class="print-area" id="printArea"></div>
+
+<script src="data/exam.js"></script>
+<script src="js/main.js"></script>
+<script src="js/exam.js"></script>
+</body>
+</html>
