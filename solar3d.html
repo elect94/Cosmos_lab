@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>태양계 3D · COSMOS LAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-3d">
+
+<!-- 3D 우주 (화면 전체) -->
+<main class="space3d" id="space3d">
+  <div class="scene3d" id="scene3d" aria-label="3D 태양계. 끌어서 돌리고, 휠로 확대하고, 행성을 눌러 보세요."></div>
+
+  <div class="s3-status" id="s3Status" role="status">
+    <div class="s3-spinner"></div>
+    <p>우주를 불러오는 중…</p>
+  </div>
+
+  <!-- 왼쪽 위: 제목과 안내 -->
+  <div class="s3-title">
+    <a href="index.html" class="s3-back">← 홈으로</a>
+    <h1>태양계 3D</h1>
+    <p class="s3-help">드래그: 회전 · 휠: 확대/축소 · 행성 클릭: 따라가기 · Esc: 전체 보기</p>
+    <p class="s3-help">※ 크기와 거리는 한눈에 보이게 줄였어요. 공전 속도와 자전축 기울기는 실제 비율이에요.</p>
+  </div>
+
+  <button class="sound-btn s3-sound" id="sfxToggle" onclick="toggleSfx()" aria-pressed="true">🔊 소리 켬</button>
+
+  <!-- 왼쪽: 천체 목록 (js/solar3d.js가 채움) -->
+  <nav class="s3-bodies" id="bodyList" aria-label="천체 고르기"></nav>
+
+  <!-- 아래 가운데: 조절 바 -->
+  <div class="s3-panel s3-bar" role="toolbar" aria-label="시간과 보기 조절">
+    <button class="s3-icon-btn" id="pauseBtn" aria-pressed="false" aria-label="일시정지">⏸</button>
+    <div class="s3-seg" role="group" aria-label="시간 빠르기">
+      <button type="button" data-speed="1">1일/초</button>
+      <button type="button" data-speed="10">10일/초</button>
+      <button type="button" data-speed="100">100일/초</button>
+    </div>
+    <label class="s3-check"><input type="checkbox" id="showOrbits" checked> 궤도</label>
+    <label class="s3-check"><input type="checkbox" id="showLabels" checked> 이름</label>
+    <button class="s3-reset" id="resetView" type="button">🔭 전체 보기</button>
+    <span class="s3-elapsed" id="elapsed">경과 0년 0일</span>
+  </div>
+
+  <!-- 행성 정보 창 (오른쪽) -->
+  <section class="s3-panel s3-info" id="infoPanel" aria-live="polite" hidden>
+    <div class="s3-info-head">
+      <div class="ball" id="infoBall"></div>
+      <div>
+        <div class="eyebrow" id="infoEn">EARTH</div>
+        <h2 id="infoName">지구</h2>
+      </div>
+      <span class="s3-type" id="infoType">지구형</span>
+    </div>
+    <dl class="s3-facts" id="infoFacts"></dl>
+    <p class="s3-desc" id="infoDesc"></p>
+    <div class="s3-info-btns">
+      <button class="btn btn-primary" id="infoQuiz">문제 풀기</button>
+      <button class="btn btn-ghost" id="infoClose">닫기</button>
+    </div>
+  </section>
+</main>
+
+<!-- 태양계 문제 팝업 (solar.html과 같은 마크업) -->
+<div class="modal" id="quiz" data-filter="태양계">
+  <div class="modal-backdrop" onclick="closeQuiz()"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="side-head">
+      <div class="row">
+        <div class="modal-title">
+          <div class="ball" id="quizBall"></div>
+          <div>
+            <div class="eyebrow" id="quizEyebrow">SOLAR SYSTEM</div>
+            <h2 id="quizTitle">태양계 문제</h2>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeQuiz()" aria-label="닫기">✕</button>
+      </div>
+      <div class="score">점수 <b id="score">0</b> / <span id="total">0</span></div>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="side-foot">
+      <button class="btn btn-ghost" onclick="resetQuiz()">↺ 다시 풀기</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<!-- Three.js를 못 불러오면(인터넷 끊김 등) 안내문 -->
+<script>
+  function s3Fail(msg) {
+    if (window.__solar3dReady) return;
+    const s = document.getElementById('s3Status');
+    s.classList.add('error');
+    s.innerHTML = `<p>${msg || '3D 우주를 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 새로고침해 주세요.'}</p>` +
+      '<a class="btn btn-ghost" href="solar.html">2D 태양계 보기</a>';
+  }
+  setTimeout(() => s3Fail(), 15000);
+</script>
+<script type="module" src="js/solar3d.js" onerror="s3Fail()"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSMOS LAB · 우주과학 탐구소</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="nebula"></div>
+
+<header>
+  <a href="#" class="logo"><span class="logo-orb"></span>COSMOS LAB</a>
+  <nav>
+    <a href="#topics">탐구 주제</a>
+    <a href="solar.html">태양계</a>
+    <a href="solar3d.html">태양계 3D</a>
+    <a href="#facts">우주 상식</a>
+    <a href="#quiz" onclick="openSidebar()">문제 풀기</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleSidebar()">문제 카드 ☰</button>
+</header>
+
+<div class="layout">
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="planet"></div>
+      <div class="eyebrow">SPACE · SCIENCE · EXPLORE</div>
+      <h1>끝없는 우주를<br><span class="grad">과학으로 탐험하다</span></h1>
+      <p>태양계의 행성부터 별의 일생, 은하와 블랙홀까지. 우주과학의 핵심 개념을 배우고 오른쪽 문제 카드로 바로 실력을 확인해 보세요.</p>
+      <div class="hero-actions">
+        <a href="#topics" class="btn btn-primary">탐구 시작하기</a>
+        <a href="#quiz" class="btn btn-ghost" onclick="openSidebar()">문제 풀어보기</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>8</b><span>태양계 행성</span></div>
+        <div class="stat"><b>138억</b><span>년, 우주의 나이</span></div>
+        <div class="stat"><b>2조+</b><span>관측 가능한 은하</span></div>
+      </div>
+    </section>
+
+    <!-- Topics -->
+    <section class="block" id="topics">
+      <div class="sec-head">
+        <div class="eyebrow">TOPICS</div>
+        <h2>탐구 주제</h2>
+        <p>우주과학의 큰 줄기를 6가지 주제로 나누어 살펴봅니다.</p>
+      </div>
+      <div class="topic-grid">
+        <div class="topic">
+          <div class="icon icon-star"></div>
+          <h3>태양과 항성</h3>
+          <p>핵융합으로 빛나는 별의 구조와 에너지, 스펙트럼으로 알아내는 별의 성질.</p>
+          <span class="tag">STARS</span>
+        </div>
+        <a class="topic topic-link" href="solar.html">
+          <div class="icon icon-planet"></div>
+          <h3>태양계 행성</h3>
+          <p>지구형 행성과 목성형 행성의 차이, 공전과 자전, 위성의 세계.</p>
+          <span class="tag">PLANETS →</span>
+        </a>
+        <div class="topic">
+          <div class="icon icon-galaxy"></div>
+          <h3>은하와 우주 구조</h3>
+          <p>우리은하의 모양, 외부 은하의 분류, 거대한 우주 거미줄 구조.</p>
+          <span class="tag">GALAXIES</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-blackhole"></div>
+          <h3>블랙홀</h3>
+          <p>빛조차 탈출할 수 없는 시공간의 영역, 사건의 지평선과 중력 렌즈.</p>
+          <span class="tag">BLACK HOLE</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-bigbang"></div>
+          <h3>빅뱅과 우주 팽창</h3>
+          <p>허블 법칙, 우주 배경 복사, 그리고 암흑 물질과 암흑 에너지.</p>
+          <span class="tag">COSMOLOGY</span>
+        </div>
+        <div class="topic">
+          <div class="icon icon-explore"></div>
+          <h3>우주 탐사</h3>
+          <p>로켓의 원리, 우주 망원경, 인류의 달·화성 탐사의 역사와 미래.</p>
+          <span class="tag">EXPLORATION</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solar system -->
+    <section class="block" id="solar">
+      <div class="sec-head">
+        <div class="eyebrow">SOLAR SYSTEM</div>
+        <h2>태양계 한눈에 보기</h2>
+        <p>태양에서 가까운 순서대로 8개의 행성을 정리했습니다.</p>
+      </div>
+      <div class="planets-row" id="planetsRow"></div>
+      <a href="solar.html" class="btn btn-ghost more-link">태양계 자세히 보기 →</a>
+    </section>
+
+    <!-- Facts -->
+    <section class="block" id="facts">
+      <div class="sec-head">
+        <div class="eyebrow">FACTS</div>
+        <h2>알아두면 좋은 우주 상식</h2>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>약 8분 20초</b><span>태양빛이 지구까지 도달하는 시간</span></div>
+        <div class="fact"><b>1 AU</b><span>지구–태양 평균 거리, 약 1억 5천만 km</span></div>
+        <div class="fact"><b>약 30만 km/s</b><span>진공에서의 빛의 속도</span></div>
+        <div class="fact"><b>4.24 광년</b><span>태양 다음으로 가장 가까운 별, 프록시마 센타우리</span></div>
+        <div class="fact"><b>약 5%</b><span>우주에서 보통 물질이 차지하는 비율</span></div>
+        <div class="fact"><b>약 46억 년</b><span>태양계의 나이</span></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 COSMOS LAB · 우주과학 탐구소</span>
+      <span>Keep looking up ✦</span>
+    </footer>
+  </main>
+
+  <!-- Sidebar: quiz cards -->
+  <aside id="quiz">
+    <div class="side-head">
+      <div class="row">
+        <h2>오늘의 우주 문제</h2>
+        <div class="score">점수 <b id="score">0</b> / <span id="total">0</span></div>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="side-foot">
+      <button class="btn btn-ghost" onclick="resetQuiz()">↺ 다시 풀기</button>
+    </div>
+  </aside>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
