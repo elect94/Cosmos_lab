@@ -446,45 +446,23 @@ function updateSfxButton() {
 }
 updateSfxButton();
 
-/* ---------- 문제 파일(CSV) 불러오기 ---------- */
-// 따옴표로 감싼 칸 안의 쉼표·줄바꿈·"" 도 처리하는 CSV 해석기
-function parseCSV(text) {
-  const rows = []; let row = [], cell = '', quoted = false;
-  text = text.replace(/^\uFEFF/, '');   // 엑셀용 BOM 제거
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (quoted) {
-      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
-      else if (ch === '"') quoted = false;
-      else cell += ch;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ',') { row.push(cell); cell = ''; }
-    else if (ch === '\n' || ch === '\r') {
-      if (ch === '\r' && text[i + 1] === '\n') i++;
-      row.push(cell); rows.push(row); row = []; cell = '';
-    } else cell += ch;
-  }
-  if (cell || row.length) { row.push(cell); rows.push(row); }
-  return rows.filter(r => r.some(c => c.trim() !== ''));
-}
-
-async function loadQuestions() {
+/* ---------- 문제 불러오기 ---------- */
+// 문제는 data/questions.csv(엑셀)에서 고치고, "문제 변환하기.bat"으로 data/questions.js 를 만든다.
+// HTML에서 <script src="data/questions.js">로 먼저 읽어 두므로 더블클릭으로 열어도 동작한다.
+// QUESTION_ROWS 한 줄 = [분야, 행성, 문제, 보기A, 보기B, 보기C, 보기D, 정답(A~D), 해설, 오답풀이A~D]
+function loadQuestions() {
   const cards = document.getElementById('cards');
-  try {
-    const res = await fetch('data/questions.csv', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(res.status);
-    const [, ...rows] = parseCSV(await res.text());   // 첫 줄(제목)은 건너뜀
-    questions = rows.map((r, n) => {
-      const [cat, planet, q, A, B, C, D, ans, e, wA = '', wB = '', wC = '', wD = ''] = r.map(c => c.trim());
-      const a = 'ABCD'.indexOf(ans.toUpperCase());
-      if (!cat || !q || a < 0) { console.warn(`questions.csv ${n + 2}번째 줄을 건너뜀 (분야·문제·정답 확인)`); return null; }
-      return { cat, planet: planet || undefined, q, o: [A, B, C, D], a, e, w: [wA, wB, wC, wD] };
-    }).filter(Boolean);
-  } catch (err) {
-    cards.innerHTML = '<div class="load-error">문제 파일(data/questions.csv)을 불러오지 못했습니다.<br>파일을 더블클릭해서 열면 안 되고, 로컬 서버로 열어야 합니다.<br><code>python -m http.server 5500</code></div>';
-    console.error('문제 CSV 불러오기 실패:', err);
+  if (typeof QUESTION_ROWS === 'undefined') {
+    cards.innerHTML = '<div class="load-error">문제 파일(data/questions.js)을 찾지 못했습니다.<br>data 폴더가 함께 있는지, "문제 변환하기.bat"을 실행했는지 확인해 주세요.</div>';
+    console.error('data/questions.js 가 없습니다.');
     return;
   }
+  questions = QUESTION_ROWS.map((r, n) => {
+    const [cat, planet, q, A, B, C, D, ans, e, wA = '', wB = '', wC = '', wD = ''] = r.map(c => String(c).trim());
+    const a = 'ABCD'.indexOf(ans.toUpperCase());
+    if (!cat || !q || a < 0) { console.warn(`questions.csv ${n + 2}번째 줄을 건너뜀 (분야·문제·정답 확인)`); return null; }
+    return { cat, planet: planet || undefined, q, o: [A, B, C, D], a, e, w: [wA, wB, wC, wD] };
+  }).filter(Boolean);
   renderFilters();
   renderCards();
 }

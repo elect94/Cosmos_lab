@@ -91,26 +91,29 @@
   </div>
 </div>
 
+<script src="data/questions.js"></script>
 <script src="js/main.js"></script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
-<!-- Three.js를 못 불러오면(인터넷 끊김 등) 안내문 -->
+<!-- 3D가 준비되지 않으면 안내문 -->
 <script>
   function s3Fail(msg) {
     if (window.__solar3dReady) return;
     const s = document.getElementById('s3Status');
     s.classList.add('error');
-    s.innerHTML = `<p>${msg || '3D 우주를 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 새로고침해 주세요.'}</p>` +
+    s.innerHTML = `<p>${msg || '3D 우주를 불러오지 못했어요.<br>페이지를 새로고침해 주세요.'}</p>` +
       '<a class="btn btn-ghost" href="solar.html">2D 태양계 보기</a>';
   }
   setTimeout(() => s3Fail(), 15000);
 </script>
-<script type="module" src="js/solar3d.js" onerror="s3Fail()"></script>
+<!-- Three.js 0.147 (폴더 안에 포함 · 인터넷 없이도 동작 · 더블클릭으로 열림) -->
+<script src="vendor/three/three.min.js"></script>
+<script src="vendor/three/CopyShader.js"></script>
+<script src="vendor/three/LuminosityHighPassShader.js"></script>
+<script src="vendor/three/EffectComposer.js"></script>
+<script src="vendor/three/ShaderPass.js"></script>
+<script src="vendor/three/RenderPass.js"></script>
+<script src="vendor/three/UnrealBloomPass.js"></script>
+<script src="vendor/three/OrbitControls.js"></script>
+<script src="vendor/three/CSS2DRenderer.js"></script>
+<script src="js/solar3d.js"></script>
 </body>
 </html>

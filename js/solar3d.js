@@ -1,16 +1,19 @@
 /* =========================================
    COSMOS LAB · 태양계 3D (solar3d.html)
-   Three.js(CDN, 버전 고정) · ES 모듈
+   Three.js 0.147 (vendor 폴더, 일반 script) — 더블클릭으로 열림
    행성 데이터·문제 팝업·효과음은 main.js의
    planets / openQuiz / playPlanetSfx / ballStyle 을 그대로 쓴다.
    ========================================= */
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+(() => {   // 이 파일의 이름들이 main.js 와 겹치지 않도록 한 덩어리로 감쌈
+'use strict';
+
+// Three.js 0.147 (vendor/three/) — 더블클릭(file://)으로 열어도 되는 일반 script 버전
+if (typeof THREE === 'undefined') {
+  window.s3Fail?.('3D 프로그램 파일(vendor/three)을 찾지 못했어요.<br>폴더를 통째로 받았는지 확인해 주세요.');
+  return;
+}
+THREE.ColorManagement.legacyMode = false;   // 색 코드(#fff1dd 등)를 화면 색 그대로 해석
+
 
 /* ---------- 설정값 ----------
    크기(r)·거리(dist): 한눈에 보이게 줄인 값 (실제 비율 아님)
@@ -52,11 +55,9 @@ function init() {
   /* ---------- 렌더러 · 장면 · 카메라 ---------- */
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
   host.appendChild(renderer.domElement);
 
-  const labelRenderer = new CSS2DRenderer();
+  const labelRenderer = new THREE.CSS2DRenderer();
   labelRenderer.domElement.className = 's3-labels';
   host.appendChild(labelRenderer.domElement);
 
@@ -66,17 +67,18 @@ function init() {
   // 세로로 긴 화면(휴대폰)에서는 더 뒤로 물러나 해왕성까지 다 보이게
   const homePos = () => HOME_POS.clone().multiplyScalar(Math.min(3, Math.max(1, 1.5 / camera.aspect)));
 
-  const controls = new OrbitControls(camera, renderer.domElement);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = 3;
   controls.maxDistance = 650;
   controls.target.copy(HOME_TARGET);
 
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.5, 1.0)); // 세기, 번짐 반경, 문턱(태양만 번지게)
-  composer.addPass(new OutputPass());
+  // 밝기 1을 넘는 빛(태양)을 담을 수 있는 버퍼 → 블룸 → 마지막에 톤 매핑(ACES)·sRGB 변환
+  const composer = new THREE.EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
+  composer.addPass(new THREE.RenderPass(scene, camera));
+  composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.5, 1.0)); // 세기, 번짐 반경, 문턱(태양만 번지게)
+  composer.addPass(new THREE.ShaderPass(OUTPUT_SHADER));
 
   /* ---------- 우주: 별 · 성운 · 소행성대 ---------- */
   const starField = makeStars(6000);
@@ -99,8 +101,8 @@ function init() {
   corona.scale.setScalar(SUN_R * 6);
   sunGroup.add(corona);
   scene.add(sunGroup);
-  scene.add(new THREE.PointLight(0xfff1dd, 3.2, 0, 0));   // 거리와 상관없이 비춤 (줄인 비율이라)
-  scene.add(new THREE.AmbientLight(0x8090c0, 0.07));      // 밤쪽이 완전히 사라지지 않게 아주 약하게
+  scene.add(new THREE.PointLight(0xfff1dd, 1.0, 0, 0));   // 거리와 상관없이 비춤 (줄인 비율이라)
+  scene.add(new THREE.AmbientLight(0x8090c0, 0.025));      // 밤쪽이 완전히 사라지지 않게 아주 약하게
 
   /* ---------- 천체 공통: 이름표 · 클릭 영역 ---------- */
   function makeLabel(text, y, parent) {
@@ -109,7 +111,7 @@ function init() {
     el.type = 'button';
     el.textContent = text;
     el.setAttribute('aria-label', `${text} 보기`);
-    const label = new CSS2DObject(el);
+    const label = new THREE.CSS2DObject(el);
     label.position.set(0, y, 0);
     parent.add(label);
     return el;
@@ -452,7 +454,7 @@ function makeBelt() {
 // 캔버스 → 텍스처
 function tex(canvas) {
   const t = new THREE.CanvasTexture(canvas);
-  t.colorSpace = THREE.SRGBColorSpace;
+  t.encoding = THREE.sRGBEncoding;
   t.anisotropy = 4;
   return t;
 }
@@ -699,6 +701,35 @@ function paintNeptune() {
   });
 }
 
+/* ---------- 마지막 화면 처리: ACES 톤 매핑 + sRGB (0.147에는 OutputPass가 없어 직접 만듦) ---------- */
+const OUTPUT_SHADER = {
+  uniforms: { tDiffuse: { value: null } },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    varying vec2 vUv;
+    vec3 RRTAndODTFit(vec3 v) {
+      vec3 a = v * (v + 0.0245786) - 0.000090537;
+      vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081;
+      return a / b;
+    }
+    vec3 aces(vec3 c) {
+      const mat3 inM = mat3(vec3(0.59719, 0.07600, 0.02840), vec3(0.35458, 0.90834, 0.13383), vec3(0.04823, 0.01566, 0.83777));
+      const mat3 outM = mat3(vec3(1.60475, -0.10208, -0.00327), vec3(-0.53108, 1.10813, -0.07276), vec3(-0.07367, -0.00605, 1.07602));
+      c = outM * RRTAndODTFit(inM * (c / 0.6));
+      return clamp(c, 0.0, 1.0);
+    }
+    vec3 toSRGB(vec3 c) {
+      return mix(pow(c, vec3(0.41666)) * 1.055 - 0.055, c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308))));
+    }
+    void main() {
+      vec4 c = texture2D(tDiffuse, vUv);
+      gl_FragColor = vec4(toSRGB(aces(c.rgb)), 1.0);
+    }`
+};
+
 /* ---------- 시작 (도구 함수가 모두 정의된 뒤에) ---------- */
 try {
   init();
@@ -706,3 +737,4 @@ try {
   console.error('3D 초기화 실패:', err);
   window.s3Fail?.('이 브라우저에서는 3D 화면(WebGL)을 표시할 수 없어요.<br>다른 브라우저로 열어 보세요.');
 }
+})();
