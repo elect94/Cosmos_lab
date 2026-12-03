@@ -22,11 +22,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # 1) 만들기: CSV → JS 변환 후 사이트 파일을 묶어서 올림
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -38,8 +35,16 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          # Upload entire repository
           path: '.'
+
+  # 2) 배포: 만들기가 끝난 뒤(묶음 파일이 확실히 등록된 뒤) GitHub Pages에 배포
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
