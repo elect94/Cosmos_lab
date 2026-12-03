@@ -21,7 +21,7 @@
     <a href="#facts">우주 상식</a>
     <a href="#quiz" onclick="openSidebar()">문제 풀기</a>
   </nav>
-  <button class="menu-btn" onclick="toggleSidebar()">문제 카드 ☰</button>
+  <button class="menu-btn" onclick="toggleSidebar()" aria-controls="quiz">문제 카드 ☰</button>
 </header>
 
 <div class="layout">
@@ -38,7 +38,7 @@
       </div>
       <div class="stats">
         <div class="stat"><b>8</b><span>태양계 행성</span></div>
-        <div class="stat"><b>138억</b><span>년, 우주의 나이</span></div>
+        <div class="stat"><b>138억 년</b><span>우주의 나이</span></div>
         <div class="stat"><b>2조+</b><span>관측 가능한 은하</span></div>
       </div>
     </section>
@@ -98,7 +98,10 @@
         <p>태양에서 가까운 순서대로 8개의 행성을 정리했습니다.</p>
       </div>
       <div class="planets-row" id="planetsRow"></div>
-      <a href="solar.html" class="btn btn-ghost more-link">태양계 자세히 보기 →</a>
+      <div class="more-links">
+        <a href="solar.html" class="btn btn-ghost">태양계 자세히 보기 →</a>
+        <a href="solar3d.html" class="btn btn-ghost">태양계 3D로 보기 →</a>
+      </div>
     </section>
 
     <!-- Facts -->
@@ -129,6 +132,7 @@
       <div class="row">
         <h2>오늘의 우주 문제</h2>
         <div class="score">점수 <b id="score">0</b> / <span id="total">0</span></div>
+        <button class="side-close" onclick="closeSidebar()" aria-label="문제 카드 닫기">✕</button>
       </div>
       <div class="progress"><i id="bar"></i></div>
       <div class="filters" id="filters"></div>

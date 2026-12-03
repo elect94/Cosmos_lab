@@ -21,10 +21,14 @@
 
   <!-- 왼쪽 위: 제목과 안내 -->
   <div class="s3-title">
-    <a href="index.html" class="s3-back">← 홈으로</a>
+    <div class="s3-links">
+      <a href="index.html" class="s3-back">← 홈으로</a>
+      <a href="solar.html" class="s3-back">태양계(2D) 보기</a>
+    </div>
     <h1>태양계 3D</h1>
-    <p class="s3-help">드래그: 회전 · 휠: 확대/축소 · 행성 클릭: 따라가기 · Esc: 전체 보기</p>
-    <p class="s3-help">※ 크기와 거리는 한눈에 보이게 줄였어요. 공전 속도와 자전축 기울기는 실제 비율이에요.</p>
+    <p class="s3-help s3-help-pc">드래그: 회전 · 휠: 확대/축소 · 행성 클릭: 따라가기 · Esc: 전체 보기</p>
+    <p class="s3-help s3-help-touch">한 손가락: 돌리기 · 두 손가락: 확대 · 행성 누르기: 따라가기</p>
+    <p class="s3-help s3-note">※ 크기와 거리는 한눈에 보이게 줄였어요. 공전 속도와 자전축 기울기는 실제 비율이에요.</p>
   </div>
 
   <button class="sound-btn s3-sound" id="sfxToggle" onclick="toggleSfx()" aria-pressed="true">🔊 소리 켬</button>

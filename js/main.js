@@ -103,8 +103,8 @@ document.querySelectorAll('.member-list').forEach(list => {
   list.innerHTML = planets.filter(p => p.type === list.dataset.members).map(p => `<button class="member" onclick="openQuiz('${p.name}'); playPlanetSfx('${p.name}', this)">
     <div class="ball" style="${ballStyle(p, 34)}"></div>
     <div class="member-name"><b>${p.name}</b><span>${p.en}</span></div>
-    <div class="member-data"><span>지름 ${p.dia}</span><span>위성 ${p.moons}</span></div>
-    <span class="member-go">문제 풀기 →</span>
+    <div class="member-data"><span>지름 ${p.dia}</span><span>위성 ${p.moons}</span>
+      <span class="member-go">문제 풀기 →</span></div>
   </button>`).join('');
 });
 const typeTabs = document.querySelectorAll('.type-tab');
@@ -332,8 +332,35 @@ function resetQuiz() {
 }
 
 /* ---------- Mobile sidebar (index.html) ---------- */
-function toggleSidebar() { document.getElementById('quiz').classList.toggle('open'); }
-function openSidebar() { document.getElementById('quiz').classList.add('open'); }
+// 휴대폰(860px 이하)에서는 문제 카드가 오른쪽 서랍이 된다.
+// 닫혀 있을 때는 inert(누를 수 없음)로 만들어 키보드 초점이 숨은 서랍에 들어가지 않게 한다.
+const drawerMq = matchMedia('(max-width: 860px)');
+const sideEl = () => { const el = document.getElementById('quiz'); return el && el.tagName === 'ASIDE' ? el : null; };
+function syncSidebar() {
+  const el = sideEl();
+  if (!el) return;
+  el.inert = drawerMq.matches && !el.classList.contains('open');
+  document.querySelector('.menu-btn')?.setAttribute('aria-expanded', el.classList.contains('open'));
+}
+function toggleSidebar() { sideEl()?.classList.toggle('open'); syncSidebar(); }
+function openSidebar() { sideEl()?.classList.add('open'); syncSidebar(); }
+function closeSidebar() { sideEl()?.classList.remove('open'); syncSidebar(); }
+if (sideEl()) {
+  syncSidebar();
+  drawerMq.addEventListener('change', syncSidebar);
+  // 서랍 바깥을 누르면 닫기 (여는 버튼·링크는 제외)
+  document.addEventListener('click', e => {
+    if (!sideEl().classList.contains('open') || !drawerMq.matches) return;
+    if (e.target.closest('#quiz, .menu-btn, a[href="#quiz"]')) return;
+    closeSidebar();
+  });
+  // Esc 키로 닫기
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && sideEl().classList.contains('open') && drawerMq.matches) {
+      closeSidebar(); document.querySelector('.menu-btn')?.focus();
+    }
+  });
+}
 
 /* ---------- 문제 팝업 (solar.html) ---------- */
 let lastFocus = null;
@@ -363,8 +390,19 @@ function closeQuiz() {
 }
 // 팝업 키보드: Esc 닫기 · ← → 이전/다음 · 1~4 또는 A~D 로 답 고르기
 addEventListener('keydown', e => {
-  if (!document.querySelector('.modal.open')) return;
+  const modal = document.querySelector('.modal.open');
+  if (!modal) return;
   if (e.key === 'Escape') return closeQuiz();
+  // Tab 키 초점이 팝업 밖으로 나가지 않게 (처음 ↔ 끝을 돌게)
+  if (e.key === 'Tab') {
+    const f = [...modal.querySelectorAll('.modal-box button:not([disabled]), .modal-box a[href]')]
+      .filter(el => el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    return;
+  }
   const idx = visibleIdx();
   const i = idx[slide];
   const answered = i !== undefined && state[i] !== undefined;
@@ -442,9 +480,21 @@ function updateSfxButton() {
   const btn = document.getElementById('sfxToggle');
   if (!btn) return;
   btn.setAttribute('aria-pressed', sfxOn);
-  btn.textContent = sfxOn ? '🔊 소리 켬' : '🔇 소리 끔';
+  btn.setAttribute('aria-label', sfxOn ? '소리 켬' : '소리 끔');
+  // 작은 휴대폰에서는 글자(.sfx-text)를 숨기고 아이콘만 보인다
+  btn.innerHTML = sfxOn ? '🔊<span class="sfx-text"> 소리 켬</span>' : '🔇<span class="sfx-text"> 소리 끔</span>';
 }
 updateSfxButton();
+
+/* ---------- 3D 조절 바 높이 (solar3d.html) ---------- */
+// 휴대폰에서 조절 바가 여러 줄로 꺾이면 높이가 달라진다.
+// 그 높이를 CSS 변수(--s3-bar-h)로 알려 주어, 천체 목록·정보 창이 바와 겹치지 않게 한다.
+const s3Bar = document.querySelector('.s3-bar');
+if (s3Bar) {
+  const setBarH = () => document.documentElement.style.setProperty('--s3-bar-h', s3Bar.offsetHeight + 'px');
+  setBarH();
+  new ResizeObserver(setBarH).observe(s3Bar);
+}
 
 /* ---------- 문제 불러오기 ---------- */
 // 문제는 data/questions.csv(엑셀)에서 고치고, "문제 변환하기.bat"으로 data/questions.js 를 만든다.
